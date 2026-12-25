@@ -114,9 +114,10 @@
   .btn-green { background: #10b981; color: #fff; }
   .btn-small { padding: 6px 10px; font-size: 0.8rem; }
 
-  .toolbar { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); padding: 10px 15px; border-radi;}
+  .toolbar { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); padding: 10px 15px; border-radius: 12px; gap: 8px;}
+  .toolbar > div:first-child { min-width: 0; }
   .timer { font-family: monospace; font-size: 1.1rem; font-weight: bold; color: #ef4444; }
-  .q-progress { font-size: 0.85rem; color: var(--text-sub); font-weight: bold; }
+  .q-progress { font-size: 0.85rem; color: var(--text-sub); font-weight: bold; white-space: nowrap; flex: 0 0 auto; }
 
   .sheet-mask { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.6); z-index: 999; display: none; align-items: flex-end; justify-content: center; }
   .sheet-mask.show {
@@ -124,19 +125,19 @@
 	 }
   .sheet-content { background: var(--bg-color); width: 100%; max-height: 75vh; border-radius: 20px 20px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; transform: translateY(100%); transition: transform 0.3s; }
   .sheet-mask.show .sheet-content { transform: translateY(0); }
-  .sheet-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .sheet-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .sheet-close { flex: 0 0 auto; width: 32px; height: 32px; line-height: 30px; text-align: center; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-sub); font-size: 0.95rem; cursor: pointer; }
   .acc-group { margin-bottom: 12px; background: var(--card-bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); }
   .acc-header { padding: 12px 15px; background: var(--input-bg); font-weight: bold; font-size: 0.95rem; color: #0d47a1; display: flex; justify-content: space-between; cursor: pointer; }
   .acc-header span { font-size: 0.8rem; color: var(--text-sub); font-weight: normal; }
   .acc-body { padding: 15px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; border-top: 1px solid var(--border-color); }
   .acc-body.hidden { display: none; }
-  .num-btn { width: 30px; height: 30px; margin: 0 auto; display: flex; align-items: center; justify-content: center; background: var(--input-bg); border-radius: 50%; font-weight: bold; color: var(--text-main); border: 1px solid var(--border-color); cursor: pointer; font-size: 0.72rem; }
+  .num-btn { width: 34px; height: 34px; margin: 0 auto; display: flex; align-items: center; justify-content: center; background: var(--input-bg); border-radius: 50%; font-weight: bold; color: var(--text-main); border: 1px solid var(--border-color); cursor: pointer; font-size: 0.78rem; }
   .num-btn.done, .num-btn.right { background: #10b981; color: #fff; border-color: #10b981; }
   .num-btn.wrong { background: #ef4444; color: #fff; border-color: #ef4444; }
 
   .tag { display: inline-block; padding: 2px 8px; background: #0d47a1; color: #fff; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-bottom: 10px; }
-  .q-text { font-size: 1.05rem; font-weight: bold; line-height: 1.5; margin-bottom: 15px; position: relative; padding-right: 65px; }
+  .q-text { font-size: 0.95rem; font-weight: bold; line-height: 1.42; margin-bottom: 10px; position: relative; padding-right: 65px; overflow-wrap: anywhere; word-break: break-word; }
   .note-badge { background: var(--input-bg); border-left: 4px solid #0d47a1; padding: 10px 12px; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #0d47a1; margin-bottom: 15px; cursor: pointer; }
   .note-badge:active { opacity: 0.7; }
   .mao-quote { flex: 1 1 0; min-width: 0; text-align: center; color: var(--mao-ink); font-family: "MaoTi", "STXingkai", "KaiTi", "楷体", KaiTi, serif; font-size: 1.05rem; font-weight: bold; line-height: 1.3; padding: 0 10px; letter-spacing: 1px; white-space: nowrap; overflow: hidden; }
@@ -151,18 +152,18 @@
   .subjective-answer .sa-title { font-weight: bold; color: #10b981; margin-bottom: 8px; font-size: 0.9rem; }
   .subjective-answer .sa-content { line-height: 1.6; font-size: 0.95rem; white-space: pre-wrap; color: var(--text-main); }
 
-  .opt { border: 2px solid var(--border-color); border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; gap: 10px; font-size: 0.95rem; cursor: pointer; transition: all 0.15s; position: relative; background: var(--card-bg); }
+  .opt { border: 2px solid var(--border-color); border-radius: 10px; padding: 8px 10px; margin-bottom: 7px; display: flex; gap: 8px; font-size: 0.9rem; line-height: 1.38; cursor: pointer; transition: all 0.15s; position: relative; background: var(--card-bg); overflow-wrap: anywhere; word-break: break-word; }
   .opt:hover:not(.disabled) { border-color: #94a3b8; }
   .opt.selected { border-color: #0d47a1; background: rgba(13,71,161,0.1); }
   .opt.correct { border-color: #10b981; background: rgba(16,185,129,0.1); }
   .opt.wrong { border-color: #ef4444; background: rgba(239,68,68,0.1); }
   .opt.disabled { cursor: not-allowed; }
-  .opt-prefix { width: 22px; height: 22px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; flex-shrink: 0; color: var(--text-sub); }
+  .opt-prefix { width: 20px; height: 20px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: bold; flex-shrink: 0; color: var(--text-sub); margin-top: 1px; }
   .opt.selected .opt-prefix { background: #0d47a1; color: #fff; border-color: #0d47a1; }
   .opt.correct .opt-prefix { background: #10b981; color: #fff; border-color: #10b981; }
   .opt.wrong .opt-prefix { background: #ef4444; color: #fff; border-color: #ef4444; }
 
-  .analysis { padding: 12px; background: var(--input-bg); border-radius: 8px; margin-top: 15px; font-size: 0.85rem; border-left: 4px solid #0d47a1; line-height: 1.5; color: var(--text-sub); display: none; }
+  .analysis { padding: 8px 10px; background: var(--input-bg); border-radius: 8px; margin-top: 10px; font-size: 0.82rem; border-left: 4px solid #0d47a1; line-height: 1.42; color: var(--text-sub); display: none; }
   .analysis.show { display: block; }
   .analysis.error { border-left-color: #ef4444; }
   .analysis.success { border-left-color: #10b981; }
@@ -195,7 +196,7 @@
   .maoti-result.full { color: #b71c1c; }
   .maoti-fail { font-family: 'MaoTi', 'STXingkai', 'KaiTi', cursive; font-size: 2rem; color: #d32f2f; text-align: center; line-height: 1.5; }
 
-  .toast { position: fixed; top: 10%; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 0.85rem; z-index: 9999; display: none; }
+  .toast { position: fixed; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.84); color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 0.85rem; z-index: 9999; display: none; max-width: 86%; text-align: center; box-sizing: border-box; }
 
   .app-mask { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: center; justify-content: center; }
   .app-box { background: var(--card-bg); padding: 25px 25px calc(25px + env(safe-area-inset-bottom, 0px)); border-radius: 16px; width: 80%; max-width: 320px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
@@ -246,8 +247,11 @@
   /* ========== 字号调节 ========== */
   .font-ctrl { display: flex; gap: 4px; align-items: center; }
   .font-ctrl button { width: 28px; height: 28px; padding: 0; font-size: 0.85rem; line-height: 1; }
-  .q-text, .opt, .analysis, .subjective-answer { font-size: var(--q-font-size, 1rem); }
-  .opt .opt-prefix { font-size: calc(var(--q-font-size, 1rem) * 0.8); }
+  .q-text { font-size: var(--q-font-size, 0.95rem); }
+  .opt { font-size: calc(var(--q-font-size, 0.95rem) * 0.95); line-height: 1.36; }
+  .analysis, .subjective-answer { font-size: calc(var(--q-font-size, 0.95rem) * 0.9); }
+  .analysis { line-height: 1.4; }
+  .opt .opt-prefix { font-size: calc(var(--q-font-size, 0.95rem) * 0.78); }
   .fav-star { float:right; border:1px solid var(--border-color); background:var(--input-bg); color:var(--text-sub); border-radius:8px; padding:4px 8px; font-size:0.8rem; cursor:pointer; white-space:nowrap; }
   .fav-star.on { background:#fff7e6; color:#b45309; border-color:#fcd34d; }
   .fav-star:active { opacity:0.8; }
@@ -313,7 +317,7 @@
   display: flex;
   gap: 6px;
 }
-/* ===== 工具栏右侧按钮组：固定单行，不换行、不溢出 ===== */
+/* 工具栏右侧按钮区：一行自动排布，放不下就换行，绝不撑出屏幕 */
 .toolbar-actions {
   display: flex;
   flex-wrap: nowrap;
@@ -324,10 +328,8 @@
   flex: 0 1 auto;
   max-width: 100%;
 }
-.toolbar-actions .btn {
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
+.toolbar-actions .btn { flex: 0 0 auto; white-space: nowrap; }
+.toolbar-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ==================== 视觉刷新 2026：圆角 / 柔和阴影 / 渐变按钮 ==================== */
 :root{
@@ -439,94 +441,6 @@ body.dark-mode{
 }
 .sp-type:active{ background: var(--card-bg); }
 .sp-num{ font-size: 0.68rem; color: var(--text-sub); font-weight: 400; margin-top: 3px; }
-
-/* ==================== 电脑网页版适配（2026-11） ==================== */
-/* 宽度体系：手机（<768）保持 480px 原样；平板 720；桌面 960/1200 */
-:root{ --app-max:480px; --app-max-wide:480px; --nav-max:480px; }
-@media (min-width:768px){ :root{ --app-max:720px; --app-max-wide:720px; --nav-max:760px; } }
-@media (min-width:1024px){ :root{ --app-max:960px; --app-max-wide:1200px; --nav-max:1200px; } }
-
-#app{ max-width: var(--app-max); margin:0 auto; }
-#app.mode-home{ max-width: var(--app-max-wide); }
-#app.mode-login{ max-width: 560px; }
-#app.mode-practice, #app.mode-recite, #app.mode-exam, #app.mode-examSetup, #app.mode-result,
-#app.mode-examReview, #app.mode-review, #app.mode-wrongHistory, #app.mode-favReview,
-#app.mode-stats, #app.mode-import{ max-width: 860px; }
-.nav{ max-width: var(--nav-max); }
-
-.kbd-hint{ display:none; align-items:center; gap:10px; justify-content:center; flex-wrap:wrap;
-  margin-top:12px; padding:8px 12px; border-radius:10px; background:var(--input-bg);
-  border:1px dashed var(--border-color); color:var(--text-sub); font-size:0.78rem; }
-.kbd-hint kbd{ font-family:ui-monospace,Consolas,monospace; background:var(--card-bg); border:1px solid var(--border-color);
-  border-bottom-width:2px; border-radius:6px; padding:1px 6px; font-size:0.75rem; color:var(--text-main); }
-
-/* 反盗版：题面水印（含设备码，截图可追溯）+ 复制保护 */
-.q-watermark{ position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
-.q-watermark span{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-28deg);
-  font-size:1.15rem; letter-spacing:2px; color:rgba(13,71,161,.055); white-space:nowrap; font-weight:bold; }
-.q-text,.opt,.analysis,.subjective-answer,.note-badge,.review-item{ -webkit-user-select:none; user-select:none; }
-@media print{
-  body > *{ display:none !important; }
-  body{ display:block !important; background:#fff !important; }
-  body::after{ content:"铁途学练 · 内容受版权保护。请使用软件内的导出/打印功能，导出文件自带专属设备码水印，便于追溯。"; display:block; color:#b71c1c; font-size:15px; line-height:1.8; padding:60px 40px; font-family:-apple-system,"Microsoft YaHei",sans-serif; }
-}
-
-@media (min-width:768px) and (max-width:1023px){
-  .card{ padding:20px; }
-  .app-box{ max-width: 460px !important; }
-  .search-box{ max-width: 600px !important; }
-  .sheet-content{ max-width: 640px; width: 640px; margin: 0 auto; }
-}
-
-@media (min-width:1024px){
-  body{ padding: calc(16px + env(safe-area-inset-top,0px)) 24px 28px; background-image: radial-gradient(1200px 600px at 50% -10%, #ffffff, transparent 70%); }
-  .nav{ padding: 14px 22px; margin-bottom: 16px; border-radius: 16px; box-shadow: 0 6px 20px rgba(15,23,42,.06); top: 12px; }
-  .nav-logo{ font-size: 1.05rem; gap: 8px; }
-  .nav-logo img{ width: 26px; height: 26px; }
-  .nav-right{ font-size: 0.85rem; }
-  .card{ padding: 22px; }
-  .q-text{ max-width: 80ch; }
-  .analysis{ max-width: 88ch; }
-  .footer{ font-size: 0.85rem; padding-bottom: 8px; }
-  .kbd-hint{ display:flex; }
-
-  /* 首页：桌面双栏看板 */
-  #app.mode-home .home-wrap{ display:grid; grid-template-columns: minmax(0,1fr) 400px; gap:18px; align-items:start; }
-  #app.mode-home .hw-tip{ grid-column:1 / -1; }
-  #app.mode-home .hw-main{ grid-column:1; grid-row:2; }
-  #app.mode-home .hw-side{ grid-column:2; grid-row:2; }
-  #app.mode-home .home-main-menu{ gap:10px; }
-  #app.mode-home .home-main-menu .menu-btn{ padding:20px 8px; font-size:0.88rem; border-radius:14px; }
-  #app.mode-home .home-main-menu .menu-btn.wide{ padding:18px 8px; }
-  #app.mode-home .menu-btn:hover,
-  #app.mode-home .daily-card:hover,
-  #app.mode-home .search-bar:hover{ transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15,23,42,.12); }
-  .home-main-menu .menu-btn, .daily-card, .search-bar, .bank-card{ transition: transform .15s ease, box-shadow .2s ease; }
-  .bank-card:hover{ transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15,23,42,.10); }
-  #app.mode-home .hw-side .bank-grid{ grid-template-columns: 1fr !important; }
-
-  /* 工具条吸顶，答题时操作区始终在手边 */
-  .toolbar{ position: sticky; top: 86px; z-index: 30; border: 1px solid var(--border-color); border-radius: 14px; box-shadow: var(--shadow-card); }
-
-  /* 弹窗 / 抽屉 / 搜索框桌面尺寸 */
-  .app-box{ max-width: 500px !important; width: auto !important; min-width: 380px; padding: 28px; }
-  .search-box{ max-width: 720px !important; width: 720px !important; }
-  .sheet-mask{ align-items: center !important; }
-
-  .sheet-content{ max-width: 780px; width: 780px; max-height: 80vh; border-radius: 20px; transform: translateY(30px) scale(.98); }
-  .sheet-mask.show .sheet-content{ transform: none; }
-  .acc-body{ grid-template-columns: repeat(10,1fr) !important; }
-  .opt{ padding: 16px 18px; }
-  .opt:hover:not(.disabled){ background: var(--card-bg); border-color:#94a3b8; transform: translateY(-1px); box-shadow: 0 8px 18px rgba(15,23,42,.08); }
-  .opt.selected, .opt.correct, .opt.wrong{ transform:none; box-shadow:none; }
-  .btn:hover{ filter: brightness(1.04); }
-  .btn-outline:hover{ border-color:#0d47a1; color:#0d47a1; }
-  .toast{ top: 8%; font-size: 0.95rem; padding: 12px 24px; }
-  .calligraphy-col{ font-size: 4.4rem; }
-  .second-col.s-col-1{ font-size: 4rem; }
-  .second-col.s-col-2{ font-size: 4.5rem; }
-  .signature{ font-size: 1.4rem; margin-top: 180px; }
-}
 </style>
 <body>
 
@@ -590,84 +504,7 @@ document.onkeydown = function(e) {
   if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key))) {
     return false;
   }
-  try { desktopKeyHandler(e); } catch (err) {}
 };
-
-// ================= 电脑网页版：键盘操作 + 题面水印 + 复制保护 =================
-function isDesktopUI() { return !!(window.matchMedia && window.matchMedia('(min-width:1024px)').matches); }
-function qWatermarkHtml() {
-  try {
-    if (!isAuthorized) return '';
-    var dc = String(authDeviceCode || '').replace(/[^A-Z0-9]/g, '');
-    var tail = dc ? dc.slice(-6) : 'TTXL';
-    var d = new Date();
-    var ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-    return '<div class="q-watermark"><span>铁途学练 · ' + tail + ' · ' + ds + '</span></div>';
-  } catch (e) { return ''; }
-}
-function isTypingTarget(t) {
-  return !!(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable));
-}
-function closeTopOverlay() {
-  var sheet = document.querySelector('.sheet-mask.show');
-  if (sheet) { try { closeSheet({ target: { id: 'sheetModal' } }); } catch (e) {} return true; }
-  var search = document.querySelector('.search-mask');
-  if (search && search.parentNode) { search.parentNode.removeChild(search); return true; }
-  return false;
-}
-function desktopKeyHandler(e) {
-  if (isTypingTarget(document.activeElement)) return;
-  var k = e.key;
-  if (k === 'Escape') { if (closeTopOverlay()) e.preventDefault(); return; }
-  if (e.ctrlKey || e.altKey || e.metaKey) return;
-  if (document.querySelector('.app-mask') || document.querySelector('.sheet-mask.show') || document.querySelector('.search-mask')) return;
-  var idx = -1;
-  if (k && k.length === 1) {
-    var up = k.toUpperCase(), cc = up.charCodeAt(0);
-    if (cc >= 65 && cc <= 90) idx = cc - 65;
-    else if (cc >= 49 && cc <= 57) idx = cc - 49;
-  }
-  if (currentMode === 'practice') {
-    var qp = practiceQuestions[practiceIndex];
-    if (idx >= 0 && qp && !isSubjective(qp.type) && idx < (qp.options ? qp.options.length : 0)) {
-      selectPractice(idx); e.preventDefault(); return;
-    }
-    if (k === 'Enter' && qp && qp.type === 'multiple' && !qp.isAnswered) { confirmMultiPractice(); e.preventDefault(); return; }
-    if (k === 'Enter' || k === 'ArrowRight') { nextPractice(); e.preventDefault(); return; }
-    if (k === 'ArrowLeft') { prevPractice(); e.preventDefault(); return; }
-  } else if (currentMode === 'exam') {
-    var qe = examQuestions[examIndex];
-    if (idx >= 0 && qe && !isSubjective(qe.type) && idx < (qe.options ? qe.options.length : 0)) {
-      selectExam(idx); e.preventDefault(); return;
-    }
-    if (k === 'Enter' || k === 'ArrowRight') { nextExam(); e.preventDefault(); return; }
-    if (k === 'ArrowLeft') { prevExam(); e.preventDefault(); return; }
-  } else if (currentMode === 'recite') {
-    if (k === 'ArrowRight' || k === 'Enter') { nextPractice(); e.preventDefault(); return; }
-    if (k === 'ArrowLeft') { prevPractice(); e.preventDefault(); return; }
-  }
-}
-(function () {
-  function inProtected(node) {
-    while (node && node.nodeType === 1) {
-      if (node.classList && (node.classList.contains('q-text') || node.classList.contains('opt') ||
-          node.classList.contains('analysis') || node.classList.contains('subjective-answer') ||
-          node.classList.contains('review-item') || node.classList.contains('q-watermark'))) return true;
-      node = node.parentNode;
-    }
-    return false;
-  }
-  function blockCopy(e) {
-    var sel = window.getSelection ? window.getSelection() : null;
-    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
-    if (inProtected(sel.anchorNode)) {
-      e.preventDefault(); e.stopPropagation();
-      if (typeof showToast === 'function') showToast('题目内容受版权保护，禁止复制', true);
-    }
-  }
-  document.addEventListener('copy', blockCopy, true);
-  document.addEventListener('cut', blockCopy, true);
-})();
 
 // ================= 夜间模式（跟随手机系统自动切换） =================
 
@@ -754,10 +591,160 @@ function addDoneQuestion(qid) {
 // ================= 折叠状态、字号全局变量 =================
 var APP_LOGO_DATA_URL = 'data:image/png;base64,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';
 var foldState = JSON.parse(localStorage.getItem('xjt_fold_state') || '{}');
-var qFontSize = parseFloat(localStorage.getItem('xjt_font_size')) || 1.05;
+var qFontSize = parseFloat(localStorage.getItem('xjt_font_size')) || 0.95;
 document.documentElement.style.setProperty('--q-font-size', qFontSize + 'rem');
 
 /* 首页"当前训练"右侧的功能设置：点开弹窗，护眼 / 夜间放里面 */
+/* ===== 答题音效：答对、答错两种不同提示音（WebAudio 合成，离线可用，无需音频文件） ===== */
+var _answerAudioCtx = null;
+function _answerAudio() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!_answerAudioCtx) _answerAudioCtx = new AC();
+    if (_answerAudioCtx.state === 'suspended' && _answerAudioCtx.resume) { try { _answerAudioCtx.resume(); } catch (e) {} }
+    return _answerAudioCtx;
+  } catch (e) { return null; }
+}
+function _answerTone(ctx, freqA, freqB, at, dur, wave, vol) {
+  try {
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = wave || 'sine';
+    osc.frequency.setValueAtTime(freqA, at);
+    if (freqB && freqB !== freqA) osc.frequency.exponentialRampToValueAtTime(freqB, at + dur);
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(vol || 0.18, at + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(at);
+    osc.stop(at + dur + 0.02);
+  } catch (e) {}
+}
+function playAnswerTone(isCorrect) {
+  var ctx = _answerAudio();
+  if (!ctx) return false;
+  try {
+    var t = ctx.currentTime + 0.01;
+    if (isCorrect) {
+      /* 答对：清脆上扬的“叮—咚”（高音、明亮、短促） */
+      _answerTone(ctx, 880, 880, t, 0.10, 'sine', 0.22);
+      _answerTone(ctx, 1318.5, 1318.5, t + 0.085, 0.22, 'sine', 0.24);
+    } else {
+      /* 答错：低沉下滑的“嘟—”（低音、发闷、稍长） */
+      _answerTone(ctx, 330, 220, t, 0.26, 'triangle', 0.28);
+      _answerTone(ctx, 220, 165, t + 0.015, 0.28, 'sawtooth', 0.08);
+    }
+    return true;
+  } catch (e) { return false; }
+}
+function playAnswerSound(isCorrect) {
+  if (!answerSoundOn) return;
+  playAnswerTone(!!isCorrect);
+}
+function previewAnswerSound(isCorrect) {
+  if (!playAnswerTone(!!isCorrect)) showToast('当前设备不支持播放音效', true);
+}
+function toggleAnswerSound(checked) {
+  answerSoundOn = !!checked;
+  saveLS('xjt_answer_sound', answerSoundOn ? '1' : '0');
+  if (answerSoundOn) {
+    playAnswerTone(true);
+    showToast('答题音效已开启：答对、答错声音不同');
+  } else {
+    showToast('答题音效已关闭');
+  }
+}
+
+/* ===== 关于铁途学练：软件支持 + 每次打包更新记录 ===== */
+var ABOUT_CURRENT = '正式版 V5.0.3';
+var ABOUT_SUPPORT = [
+  ['支持平台', 'Android 手机：正式版 App<br>手机浏览器：手机网页版（与正式版功能一致）<br>Windows 电脑：电脑软件版（Windows 7 SP1 64 位及以上）'],
+  ['离线使用', '题库、做题记录、错题、收藏、学习数据都保存在本机；只有授权校验需要联网'],
+  ['支持题型', '单选、多选、判断、填空、简答、论述'],
+  ['练习方式', '顺序练习、随机练习、背题模式、专项练、每日一练、薄弱专练、陷阱词突击、错题集训、收藏集训'],
+  ['模拟考试', '自定义题量、分值、时长、合格线；答题即时反馈；交卷后可查看解析、只看错题、导出试卷 PDF、领取荣誉证书'],
+  ['复习统计', '错题查看、历史错题、收藏查看、易混题对比本、学习数据、近 7 天做题趋势'],
+  ['题库管理', '多题库切换、合并、改名、删除；Excel 题库导入；备份存档、恢复历史存档'],
+  ['导出文件', '模拟试卷 PDF、错题 PDF、备份存档'],
+  ['特色功能', '护眼模式、夜间模式、答题音效、番茄专注、科学计算器；电脑软件版支持键盘快捷答题']
+];
+var ABOUT_RELEASES = [
+  { v: '5.0.3', d: '2026-12-25', items: [
+    '练习 / 考试 12 项体验优化：题干与选项排版更紧凑、模拟考默认每题 1 分、取消多选“确认答案”按钮（点下一题即提交）、答题卡打开时再统计、多选题点选提速、触屏左右滑动切题、收藏跨题库显示、试卷解析只看错题、搜题进入背题等',
+    '退出练习后不再一开软件就弹「是否继续答题」，改为进入对应模块时再提醒，启动更流畅',
+    '交卷后的「导出试卷 PDF」按钮、我的题库「恢复历史存档」按钮不再溢出屏幕（原“导出 Word”正名为导出试卷 PDF）',
+    '功能设置新增「答题音效」：答对、答错两种不同提示音，可开关、可试听',
+    '功能设置新增「关于铁途学练」：软件支持说明 + 按打包日期的更新记录'
+  ]},
+  { v: '电脑软件版 1.1.0', d: '2026-12-25', items: [
+    '全新桌面软件布局：左侧固定导航栏（当前题库摘要、学习 / 复习 / 专项入口、功能设置、关于铁途学练）+ 顶栏页面标题',
+    '按 1024~2560 宽度 8 档自适应：答题区与首页两栏随屏幕加宽、超宽屏字号放大、题库两列；窗口小于 1024 自动退回居中布局',
+    '计算器悬浮球默认停靠右下角不挡「下一题」，键盘提示改为「A~F 或 1~6 选答案」',
+    '同步 5.0.3 全部新功能：答题音效、关于铁途学练、续答提醒、界面溢出修复等'
+  ]},
+  { v: '电脑软件版 1.0.0', d: '2026-12-19', items: [
+    '发布 Windows 电脑软件版（绿色免安装），支持 Windows 7 SP1 64 位及以上系统',
+    '宽屏界面 + 键盘答题：A~Z / 1~9 选答案，Enter 下一题，← → 切题，Esc 关闭弹窗',
+    '一机一码授权，本地离线运行；导出的文件保存到电脑「下载」目录'
+  ]},
+  { v: '5.0.2', d: '2026-11-30', items: [
+    '答对 / 答错在所选选项行右侧盖红色 ✓ / ✗ 章（多选只标第一项）',
+    '每日一练日期图标、答题卡归零定位、长文本换行、题号 34px 等界面优化',
+    '手机端导出 PDF 自动保存到「下载/铁途学练导出」，导出速度提升'
+  ]},
+  { v: '5.0.2', d: '2026-11-27', items: ['三处界面显示修复'] },
+  { v: '5.0.1', d: '2026-11-24', items: ['细节优化与问题修复'] },
+  { v: '5.0.0', d: '2026-11-24', items: ['5.0 全新版本：六种题型、多题库管理、每日一练、错题自动归集（连对自动销号）、模拟考试自定义组卷、收藏集训、学习数据'] }
+];
+function openAboutModal() {
+  var old = document.getElementById('aboutMask'); if (old) old.remove();
+  var mask = document.createElement('div');
+  mask.id = 'aboutMask';
+  mask.className = 'app-mask';
+  mask.style.cssText = 'z-index:100001;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;';
+  var supHtml = '';
+  for (var i = 0; i < ABOUT_SUPPORT.length; i++) {
+    supHtml += '<div style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border-color);font-size:0.76rem;line-height:1.6;">'
+      + '<div style="flex:0 0 62px;color:var(--text-sub);">' + ABOUT_SUPPORT[i][0] + '</div>'
+      + '<div style="flex:1;min-width:0;color:var(--text-main);">' + ABOUT_SUPPORT[i][1] + '</div></div>';
+  }
+  var relHtml = '';
+  for (var r = 0; r < ABOUT_RELEASES.length; r++) {
+    var rel = ABOUT_RELEASES[r];
+    var lis = '';
+    for (var k = 0; k < rel.items.length; k++) lis += '<li style="margin:2px 0;">' + rel.items[k] + '</li>';
+    var latest = r === 0;
+    relHtml += '<div style="position:relative;padding-left:15px;margin-bottom:' + (latest ? '10px' : '12px') + ';">'
+      + '<span style="position:absolute;left:0;top:5px;width:8px;height:8px;border-radius:50%;background:' + (latest ? '#b71c1c' : '#94a3b8') + ';"></span>'
+      + '<div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">'
+      + '<b style="font-size:0.82rem;color:' + (latest ? '#b71c1c' : 'var(--text-main)') + ';">' + (/^[0-9]/.test(rel.v) ? 'V' : '') + rel.v + '</b>'
+      + '<span style="font-size:0.7rem;color:var(--text-sub);">' + rel.d + '</span>'
+      + (latest ? '<span style="font-size:0.62rem;padding:1px 6px;border-radius:99px;background:rgba(183,28,28,.1);color:#b71c1c;">最新打包</span>' : '')
+      + '</div>'
+      + '<ul style="margin:3px 0 0;padding-left:16px;font-size:0.74rem;line-height:1.62;color:var(--text-main);">' + lis + '</ul>'
+      + '</div>';
+  }
+  mask.innerHTML = '<div id="aboutBox" style="background:var(--card-bg,#fff);color:var(--text-main);border-radius:18px;width:92%;max-width:480px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(15,23,42,.28);">'
+    + '<div style="padding:14px 16px 12px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(183,28,28,.09),rgba(229,57,53,.02));flex:0 0 auto;">'
+    + '<img src="logo.png" onerror="this.style.display=\'none\'" style="width:42px;height:42px;border-radius:12px;object-fit:contain;flex:0 0 auto;">'
+    + '<div style="min-width:0;flex:1;"><div style="font-size:1.06rem;font-weight:bold;color:#b71c1c;line-height:1.25;">铁途学练</div>'
+    + '<div style="font-size:0.72rem;color:var(--text-sub);margin-top:3px;">' + ABOUT_CURRENT + '</div></div>'
+    + '<button class="btn btn-outline" style="padding:5px 10px;font-size:0.75rem;flex:0 0 auto;" onclick="closeAboutModal()">关闭</button>'
+    + '</div>'
+    + '<div style="padding:12px 16px 14px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;">'
+    + '<div style="font-size:0.84rem;font-weight:bold;color:#0d47a1;margin:0 0 4px;">📌 软件支持</div>'
+    + supHtml
+    + '<div style="font-size:0.84rem;font-weight:bold;color:#0d47a1;margin:16px 0 8px;">🕘 更新记录 <span style="font-size:0.68rem;font-weight:normal;color:var(--text-sub);">每次打包同步登记</span></div>'
+    + relHtml
+    + '<div style="font-size:0.68rem;color:var(--text-sub);text-align:center;margin-top:10px;line-height:1.6;">本机数据仅保存在本地 · 技术支持：秦十三郎</div>'
+    + '</div></div>';
+  mask.addEventListener('click', function (e) { if (e.target === mask) mask.remove(); });
+  document.body.appendChild(mask);
+}
+function closeAboutModal() { var m = document.getElementById('aboutMask'); if (m) m.remove(); }
+
 function openFuncSettingsModal() {
   var old = document.getElementById('funcSetMask');
   if (old) old.remove();
@@ -765,7 +752,7 @@ function openFuncSettingsModal() {
   mask.id = 'funcSetMask';
   mask.className = 'app-mask';
   mask.style.cssText = 'z-index:99998;display:flex;align-items:center;justify-content:center;';
-  mask.innerHTML = `<div style="background:var(--card-bg,#fff);color:var(--text-main);border-radius:14px;padding:16px;width:82%;max-width:360px;box-sizing:border-box;">
+  mask.innerHTML = `<div style="background:var(--card-bg,#fff);color:var(--text-main);border-radius:14px;padding:16px;width:82%;max-width:360px;box-sizing:border-box;max-height:88vh;overflow-y:auto;">
     <div style="font-size:0.95rem;font-weight:bold;">⚙️ 功能设置</div>
     <div style="font-size:0.72rem;color:var(--text-sub);margin:4px 0 12px;">显示相关</div>
     <div class="setting-row" style="margin:0 0 8px;padding:10px 12px;gap:8px;border:1px solid var(--border-color);border-radius:10px;">
@@ -781,6 +768,24 @@ function openFuncSettingsModal() {
         <input type="checkbox" id="toggleDark" ${document.body.classList.contains('dark-mode') ? 'checked' : ''} onchange="toggleDarkModeBySwitch(this.checked)">
         <span class="slider"></span>
       </label>
+    </div>
+    <div style="font-size:0.72rem;color:var(--text-sub);margin:12px 0 6px;">答题反馈</div>
+    <div class="setting-row" style="margin:0;padding:10px 12px;gap:8px;border:1px solid var(--border-color);border-radius:10px;">
+      <span style="font-size:0.82rem;white-space:nowrap;">🔔 答题音效</span>
+      <label class="switch" style="transform:scale(0.78);margin:0;">
+        <input type="checkbox" id="toggleAnswerSound" ${answerSoundOn ? 'checked' : ''} onchange="toggleAnswerSound(this.checked)">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button class="btn btn-outline" style="flex:1;min-width:0;padding:8px 4px;font-size:0.76rem;" onclick="previewAnswerSound(true)">✔ 试听答对</button>
+      <button class="btn btn-outline" style="flex:1;min-width:0;padding:8px 4px;font-size:0.76rem;" onclick="previewAnswerSound(false)">✘ 试听答错</button>
+    </div>
+    
+    <div style="font-size:0.72rem;color:var(--text-sub);margin:12px 0 6px;">软件信息</div>
+    <div class="setting-row" style="margin:0;padding:10px 12px;gap:8px;border:1px solid var(--border-color);border-radius:10px;cursor:pointer;" onclick="openAboutModal()">
+      <span style="font-size:0.82rem;white-space:nowrap;">ℹ️ 关于铁途学练</span>
+      <span style="font-size:0.68rem;color:var(--text-sub);white-space:nowrap;">V5.0.3 ›</span>
     </div>
     <button class="btn btn-outline" style="width:100%;margin-top:12px;padding:9px;font-size:0.82rem;" onclick="document.getElementById('funcSetMask').remove()">关闭</button>
   </div>`;
@@ -925,23 +930,7 @@ function changeFontSize(delta) {
 var splashDelay = 4800;
 setTimeout(function() { document.getElementById('splash-screen').classList.add('hidden'); }, splashDelay);
 // ================= 授权系统 =================
-/* 密钥不再以明文形式出现在源码中：源码里只有一段被打散、异或编码过的密文，
-   运行时才还原成真正的校验密钥。激活码算法与旧版完全一致（老激活码继续有效）。 */
-var AUTH_SECRET = (function () {
-  var K = 0x2B;
-  var E = 'f5e6f4d136f5d1e156858706c685f744b1d4a1d726a796b715f6c6e7b7a1f481e5f684143786d4d7c6c5f7e6';
-  var b = E.split('').reverse().join(''), o = '';
-  for (var i = 0; i < b.length; i += 2) o += String.fromCharCode(parseInt(b.substr(i, 2), 16) ^ K);
-  return o;
-})();
-
-/* ---------- 发布域名白名单（防止被复制到别的站点二次分发） ----------
-   github.io 会匹配 *.github.io（GitHub Pages 默认域名）；如果绑定了自定义域名，
-   把域名（不带 https://）加到数组里即可，例如 'tietu.example.com'。 */
-var AUTH_HOSTS = ['github.io', 'xiaogezi.top', 'localhost', '127.0.0.1'];
-var AUTH_ALLOW_FILE = true;   /* 允许本地双击 index.html 预览；正式发布后可改成 false 更严 */
-var AUTH_TRY_LIMIT = 10;      /* 每小时最多试错次数 */
-
+var AUTH_SECRET = 'ETwGVfCXjcDu3d1PUGDzPBQIV1f0oTsGKSsN56tH6dEt';
 var AUTH_TRIAL_MS = 2 * 24 * 60 * 60 * 1000;     /* 免费体验 2 天 */
 var AUTH_HEARTBEAT = 20 * 60 * 1000;             /* 心跳 20 分钟 */
 var AUTH_PERM = 4102444800000;                   /* 永久授权 2100-01-01 */
@@ -952,39 +941,6 @@ var isAuthorized = false; var isTrialMode = false; var trialDays = 2;
 var authReady = false; var authMode = ''; var authLockReason = '';
 var authExpire = 0; var authDeviceCode = ''; var authFp = ''; var authFpLoose = '';
 var pendingTrial = false;
-
-/* ---------- 站点校验 ---------- */
-function authOriginTag() {
-  try { return (location.protocol === 'file:' ? 'file://local' : (location.origin || 'na')); } catch (e) { return 'na'; }
-}
-function authHostAllowed() {
-  try {
-    if (location.protocol === 'file:') return AUTH_ALLOW_FILE;
-    if (location.protocol !== 'http:' && location.protocol !== 'https:') return false;
-    var h = (location.hostname || '').toLowerCase();
-    if (!h) return false;
-    for (var i = 0; i < AUTH_HOSTS.length; i++) {
-      var a = AUTH_HOSTS[i].toLowerCase();
-      if (h === a) return true;
-      if (h.length > a.length && h.slice(-(a.length + 1)) === '.' + a) return true;
-    }
-    return false;
-  } catch (e) { return false; }
-}
-function authIsFramed() { try { return window.top !== window.self; } catch (e) { return true; } }
-
-/* ---------- 激活尝试限流 ---------- */
-function authTryGuard() {
-  try {
-    var now = Date.now(), rec = JSON.parse(localStorage.getItem('xjt_act_try') || '{}');
-    if (!rec.t || now - rec.t > 3600000) rec = { t: now, n: 0 };
-    if ((rec.n || 0) >= AUTH_TRY_LIMIT) { showToast('尝试次数过多，请 1 小时后再试', true); return false; }
-    rec.n = (rec.n || 0) + 1;
-    saveLS('xjt_act_try', JSON.stringify(rec));
-    saveLS('xjt_act_try_m', JSON.stringify({ t: now, n: rec.n }));
-    return true;
-  } catch (e) { return true; }
-}
 
 /* ---------- 哈希与编码 ---------- */
 function authHex(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += (u8[i] < 16 ? '0' : '') + u8[i].toString(16); return s; }
@@ -1103,7 +1059,6 @@ function authSign(rec) {
   return authSha256(AUTH_SECRET + '|' + JSON.stringify(c)).then(function (h) { return h.slice(0, 16); });
 }
 function authSaveAll(rec) {
-  try { rec.org = authOriginTag(); } catch (e) {}
   return authSign(rec).then(function (sig) {
     rec.sig = sig; var s = JSON.stringify(rec);
     try { saveLS(AUTH_KEYS.ls, s); } catch (e) {}
@@ -1240,7 +1195,6 @@ function doLogin() {
   var code = box ? box.value.trim() : '';
   if (!code) return showToast('请先输入激活码', true);
   if (!authDeviceCode) return showToast('设备码计算中，请稍候再试', true);
-  if (!authTryGuard()) return;
   netTime().then(function (now) {
     if (now == null) { showToast('需要联网激活，请连接网络后重试', true); return; }
     authVerifyCode(code).then(function (exp) {
@@ -1287,9 +1241,6 @@ function chooseActivate() {
 /* ---------- 启动校验 ---------- */
 function authBoot() {
   authReady = false;
-  // ① 站点锁：非白名单域名 / 被别的网页内嵌，直接不上授权
-  if (!authHostAllowed()) { authLock('domain'); return; }
-  if (authIsFramed()) { authLock('mirror'); return; }
   var c = authComps();
   Promise.all([authFpOf(c, false), authFpOf(c, true)]).then(function (f) {
     authFp = f[0]; authFpLoose = f[1]; authDeviceCode = authDeviceCodeOf(f[0]);
@@ -1311,8 +1262,6 @@ function authBoot() {
       }
       pendingTrial = false;
 
-      // ② 授权记录与当前站点绑定：把本地记录复制到别的域名上也无效
-      if (rec.org && rec.org !== authOriginTag()) { authLock('domain'); return; }
       if (rec.fp !== authFp && rec.fpl !== authFpLoose) { authLock('device'); return; }
       if (rec.maxSeen && now < rec.maxSeen - 5 * 60000) { authLock('clock'); return; }
       rec.maxSeen = now; authSaveAll(rec);
@@ -1418,7 +1367,7 @@ var practiceQuestions = [], practiceIndex = 0, practiceSelections = [], isWrongP
 var examQuestions = [], examIndex = 0, examSelections = [];
 var examConfig = {
   numSingle: 20, numMultiple: 10, numJudge: 20, numFill: 0, numShort: 0, numEssay: 0,
-  scoreSingle: 2, scoreMultiple: 4, scoreJudge: 2, scoreFill: 5, scoreShort: 10, scoreEssay: 20,
+  scoreSingle: 1, scoreMultiple: 1, scoreJudge: 1, scoreFill: 1, scoreShort: 1, scoreEssay: 1,
   timeLimit: 60, passScore: -1
 };
 var examScore = { got: 0, total: 0, usedTime: '0分0秒' };
@@ -1431,6 +1380,7 @@ var randomOptionsMode = localStorage.getItem('xjt_random_options') === '1';
 var multiHalfScoreMode = localStorage.getItem('xjt_multi_half_score') === '1';
 var crossBankExamMode = localStorage.getItem('xjt_cross_bank') === '1';
 var isEyeCareMode = localStorage.getItem('xjt_eye_care') === '1';
+var answerSoundOn = localStorage.getItem('xjt_answer_sound') !== '0';   // 答题音效：默认开启，答对/答错两种不同提示音
 var practiceSource = 'all'; var reciteSource = 'all'; var reciteBrowseMode = localStorage.getItem('xjt_recite_browse') || 'page';
 var reviewBrowseMode = localStorage.getItem('xjt_review_browse') || 'scroll';
 var favBrowseMode = localStorage.getItem('xjt_fav_browse') || 'scroll';
@@ -1441,6 +1391,98 @@ var examShowAnswer = false; // 兼容旧代码防报错
 var examInstantFeedback = localStorage.getItem('xjt_exam_instant_feedback') === '1';
 var examPreferWrong  = localStorage.getItem('xjt_exam_prefer_wrong') === '1';
 var examPreferUndone = localStorage.getItem('xjt_exam_prefer_undone') === '1';
+var searchNavActive = false;            // 从搜题结果进入的背题会话
+var examReviewWrongOnly = false;        // 试卷解析：只看错题
+window._lastSearch = window._lastSearch || null;
+window._sheetBuilder = window._sheetBuilder || null;
+window._suppressClickUntil = 0;
+
+function escapeHtmlText(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+// 陷阱词高亮：先在纯文本上定位、再分段转义拼成 HTML，避免正则误改 style 属性导致乱码
+function highlightTrapWordsHtml(raw, traps) {
+  raw = String(raw == null ? '' : raw);
+  if (!traps || !traps.length) return escapeHtmlText(raw);
+  var words = traps.filter(function (w) { return w; }).sort(function (a, b) { return b.length - a.length; });
+  if (!words.length) return escapeHtmlText(raw);
+  var pat = words.map(function (w) { return escapeRegExp(w); }).join('|');
+  var re = new RegExp(pat, 'g');
+  var out = '', last = 0, m, guard = 0;
+  while ((m = re.exec(raw)) !== null && guard++ < 5000) {
+    if (!m[0].length) { re.lastIndex++; continue; }
+    out += escapeHtmlText(raw.slice(last, m.index));
+    out += '<span style="color:#dc2626; font-weight:bold; text-decoration:underline;">' + escapeHtmlText(m[0]) + '</span>';
+    last = m.index + m[0].length;
+  }
+  out += escapeHtmlText(raw.slice(last));
+  return out;
+}
+// 收藏：合并全部题库查找（考试跨题库收藏的题也能在收藏查看/收藏集训里显示）
+function getAllFavQuestions() {
+  var out = [], seen = {};
+  var keys = Object.keys(allBanks || {});
+  if (activeBankId && allBanks[activeBankId]) {
+    keys = [activeBankId].concat(keys.filter(function (k) { return k !== activeBankId; }));
+  }
+  for (var bi = 0; bi < keys.length; bi++) {
+    var b = allBanks[keys[bi]];
+    if (!b || !b.questions) continue;
+    for (var i = 0; i < b.questions.length; i++) {
+      var q = b.questions[i];
+      if (!q || !q.question) continue;
+      var hit = false;
+      try { hit = isFav(q); } catch (e) { hit = false; }
+      if (!hit) continue;
+      var k = qFavKey(q);
+      if (seen[k]) continue;
+      seen[k] = 1;
+      out.push(q);
+    }
+  }
+  return out;
+}
+// 选项局部刷新（多选点选不整页重绘，提速）
+function updateOptsSelectedDom(sels, q) {
+  try {
+    var box = document.querySelectorAll('.card > .opt');
+    var total = q && q.options ? q.options.length : 0;
+    if (!box || !box.length || (total && box.length !== total)) return false;
+    for (var i = 0; i < box.length; i++) {
+      if (sels.indexOf(i) > -1) box[i].classList.add('selected');
+      else box[i].classList.remove('selected');
+    }
+    return true;
+  } catch (e) { return false; }
+}
+// 练习/背题/考试的触屏左右滑动切题
+(function installSwipeNav() {
+  var sx = 0, sy = 0, st = 0, tracking = false;
+  function blockedTarget(t) {
+    return !!(t && t.closest && t.closest('input,textarea,select,.sheet-content,.app-mask,.search-mask'));
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+    if (blockedTarget(e.target)) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); tracking = true;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (!tracking) return; tracking = false;
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy, dt = Date.now() - st;
+    if (dt > 700 || Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    if (document.querySelector('.sheet-mask.show') || document.querySelector('.app-mask') || document.querySelector('.search-mask')) return;
+    var handled = false;
+    if (currentMode === 'practice') { if (dx < 0) nextPractice(); else prevPractice(); handled = true; }
+    else if (currentMode === 'exam') { if (dx < 0) nextExam(); else prevExam(); handled = true; }
+    else if (currentMode === 'recite') { if (reciteBrowseMode !== 'scroll') { if (dx < 0) nextPractice(); else prevPractice(); handled = true; } }
+    else if (currentMode === 'favReview' && favBrowseMode === 'page') { if (dx < 0) nextFavPage(); else prevFavPage(); handled = true; }
+    if (handled) { window._suppressClickUntil = Date.now() + 320; }
+  }, { passive: true });
+  document.addEventListener('click', function (e) {
+    if (window._suppressClickUntil && Date.now() < window._suppressClickUntil) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+})();
 
 var appContainer = document.getElementById('app'); var toastEl = document.getElementById('toast');
 
@@ -1526,6 +1568,7 @@ function showAppConfirm(title, msg, okText, cancelText, onOk, onCancel) {
 
 /* 需求14：退出练习时询问是否保留进度 */
 function confirmExitPractice() {
+  if (searchNavActive) { reopenSearchFromQuestion(); return; }
   var mask = document.createElement('div'); mask.className = 'app-mask';
   mask.innerHTML = `<div class="app-box">
     <h3>退出学习</h3>
@@ -1564,22 +1607,7 @@ function clearAllBanks() {
 }
 
 function saveData() { saveLS('xjt_banks', JSON.stringify(allBanks)); saveLS('xjt_active', activeBankId || ''); saveLS('xjt_wrong', JSON.stringify(wrongBook)); saveLS('xjt_fav', JSON.stringify(favorites)); }
-function savePracticeProgress() { if (currentMode === 'practice' || currentMode === 'recite') { saveLS('xjt_practice_progress', JSON.stringify({ mode: currentMode, source: currentMode === 'recite' ? reciteSource : practiceSource, bankId: activeBankId, questions: practiceQuestions, index: practiceIndex, selections: practiceSelections, isWrong: isWrongPracticeMode })); } }
-function restorePracticeProgress() {
-  var pStr = localStorage.getItem('xjt_practice_progress');
-  if (!pStr) return;
-  try {
-    var p = JSON.parse(pStr);
-    if (!p.questions || p.questions.length === 0 || p.index >= p.questions.length) { localStorage.removeItem('xjt_practice_progress'); return; }
-    if (p.bankId && !allBanks[p.bankId]) { localStorage.removeItem('xjt_practice_progress'); return; }
-    var modeName = p.mode === 'recite' ? '背题' : '练习';
-    showAppConfirm('铁途学练', '检测到上次未完成的' + modeName + '，是否继续？', '继续', '放弃', function() {
-      practiceQuestions = p.questions; practiceIndex = p.index || 0; practiceSelections = p.selections || [];
-      isWrongPracticeMode = !!p.isWrong; practiceSource = p.source || 'all'; reciteSource = p.source || 'all';
-      currentMode = p.mode || 'practice'; installBackGuard(); render();
-    }, function() { localStorage.removeItem('xjt_practice_progress'); });
-  } catch(e) {}
-}
+function savePracticeProgress() { if (searchNavActive) return; if (currentMode === 'practice' || currentMode === 'recite') { saveLS('xjt_practice_progress', JSON.stringify({ mode: currentMode, source: currentMode === 'recite' ? reciteSource : practiceSource, bankId: activeBankId, questions: practiceQuestions, index: practiceIndex, selections: practiceSelections, isWrong: isWrongPracticeMode })); } }
 function loadData() { 
   try { 
     var b = localStorage.getItem('xjt_banks'); 
@@ -1786,7 +1814,7 @@ function kCalcBuildUI() {
   st.textContent = [
     '#kCalcFab{position:fixed;right:12px;bottom:96px;width:52px;height:52px;border-radius:50%;',
     'background:#b71c1c;color:#fff;border:none;font-size:1.35rem;line-height:52px;text-align:center;',
-    'box-shadow:0 4px 14px rgba(0,0,0,0.25);z-index:1200;display:none;cursor:pointer;',
+    'box-shadow:0 4px 14px rgba(0,0,0,0.25);z-index:110;display:none;cursor:pointer;',
     'user-select:none;-webkit-user-select:none;}',
     '#kCalcFab{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));}',
     /* 宽屏时内容区被 #app 限制在 480px 居中，悬浮球同步贴到内容区右缘内，不跑到屏幕最右边 */
@@ -1887,7 +1915,7 @@ function kCalcFabDefaultPos() {
   var vw = window.innerWidth, vh = window.innerHeight;
   var contentW = Math.min(vw, 480);
   var rightEdge = (vw + contentW) / 2;
-  return { x: rightEdge - 12 - 52, y: vh - 96 - 52 };
+  return { x: rightEdge - 6 - 52, y: vh - 180 - 52 };
 }
 
 function kCalcApplyFabPos() {
@@ -2145,8 +2173,6 @@ function render() {
   if (!isAuthorized) { currentMode = 'login'; }
   else if (Object.keys(allBanks).length === 0) { currentMode = 'import'; }
   else if (currentMode === 'login' || currentMode === 'import') { currentMode = 'home'; }
-  // 桌面端按当前页面切换内容宽度（手机端不受影响）
-  try { appContainer.className = 'mode-' + currentMode; } catch (e) {}
   if (currentMode === 'login') renderLogin();
   else if (currentMode === 'import') renderImport();
   else if (currentMode === 'home') renderHome();
@@ -2171,10 +2197,8 @@ function renderLogin() {
   var dc = authDeviceCode || '计算中…';
   var reasonTip = '';
   var tips = {
-    offline: '<b>网络未连接</b><br>请检查网络连接，连接后点击下方按钮重新校验授权即可继续使用（做题进度不会丢失）。',
-    clock: '<b>检测到系统时间异常</b><br>授权记录与你当前时间不符，请把电脑时间设为自动同步后重试。',
-    domain: '<b>当前站点未授权</b><br>你访问的网址不在本软件的发布域名白名单内。请使用官方发布的网址（GitHub Pages 地址）访问。',
-    mirror: '<b>检测到被其他网页内嵌</b><br>请直接打开官方网址，不要在其他网站或工具窗口中嵌套使用。',
+    offline: '<b>网络未连接</b><br>请检查手机网络，连接后点击下方按钮重新校验授权即可继续使用（做题进度不会丢失）。',
+    clock: '<b>检测到系统时间异常</b><br>授权记录与你当前时间不符，请联系客服处理。',
     device: '<b>当前设备未授权</b><br>请把下方设备码发给客服，获取本机专属激活码。',
     expired: '<b>授权已到期</b><br>续费或购买永久授权请联系客服，输入新激活码即可继续使用。',
     trial: '<b>免费体验已结束</b><br>体验期为 2 天。请输入激活码继续使用。',
@@ -2184,14 +2208,13 @@ function renderLogin() {
   if (authLockReason && tips[authLockReason]) {
     reasonTip = '<div class="tip-danger" style="background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:12px; border-radius:8px; font-size:0.9rem; text-align:left; line-height:1.6; margin-bottom:15px;">' + tips[authLockReason] + '</div>';
   } else if (!authReady) {
-    reasonTip = '<div class="tip-ok" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; padding:12px; border-radius:8px; font-size:0.9rem; text-align:left; margin-bottom:15px;">正在联网校验授权，请稍候…</div>';
+    reasonTip = '<div class="tip-ok" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; padding:12px; border-radius:8px; font-size:0.9rem; text-align:left; margin-bottom:15px;">正在通过淘宝时间服务器校验授权，请稍候…</div>';
   }
-  var hostBlocked = (authLockReason === 'domain' || authLockReason === 'mirror');
 
   var retryBtn = authLockReason === 'offline' ? '<button class="btn btn-green btn-block" style="margin-bottom:15px; border-radius:8px; font-size:1rem; padding:13px;" onclick="authRetry()">重新联网校验</button>' : '';
 
   var trialChoicePanel = '';
-  if (pendingTrial && authReady && !hostBlocked) {
+  if (pendingTrial && authReady) {
     trialChoicePanel = `
       <div style="background:#eff6ff; border:2px solid #bfdbfe; border-radius:12px; padding:20px 15px; margin-bottom:15px; text-align:center;">
         <div style="font-size:1.1rem; font-weight:bold; color:#0d47a1; margin-bottom:8px;">🎁 欢迎使用铁途学练</div>
@@ -2203,7 +2226,7 @@ function renderLogin() {
       </div>`;
   }
 
-  var showActivateForm = !pendingTrial && !hostBlocked;
+  var showActivateForm = !pendingTrial;
   var noticeImage = `<div style="text-align:center; margin-bottom:15px;"><img src="tip.png" style="width:100%; border-radius:8px;" onerror="this.style.display='none'"></div>`;
 
   appContainer.innerHTML = `
@@ -2534,7 +2557,7 @@ function renderHome() {
   var bankEntries = Object.keys(allBanks); var hasActive = activeBankId && allBanks[activeBankId]; var qs = hasActive ? allBanks[activeBankId].questions : [];
   startMaoQuoteRotator();
   showMaoQuote();
-  var html = '<div class="home-wrap"><div class="hw-tip">' + trialTip + '</div>';
+  var html = trialTip;
   if (hasActive) {
     var count = { single:0, multiple:0, judge:0, fill:0, short:0, essay:0 };
     for (var j = 0; j < qs.length; j++) { if (count[qs[j].type] !== undefined) count[qs[j].type]++; }
@@ -2561,7 +2584,6 @@ var tomatoHtml = `
 `;
     var funcOpen = foldState['home_func_setting'] === true; // 默认收起
     html += `
-      <div class="hw-main">
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;border-left:4px solid #b71c1c;padding-left:8px;">
           <div style="min-width:0;">
@@ -2578,27 +2600,27 @@ var tomatoHtml = `
         <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:15px;">
           <div style="background:var(--input-bg); border-radius:12px; padding:8px 2px; text-align:center;">
             <div style="font-size:0.95rem; font-weight:bold; color:${count.single > 0 ? '#0d47a1' : '#94a3b8'};">${count.single}</div>
-            <div style="font-size:0.68rem; color:var(--text-sub); margin-top:2px;">单选</div>
+            <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">单选</div>
           </div>
           <div style="background:var(--input-bg); border-radius:12px; padding:8px 2px; text-align:center;">
             <div style="font-size:0.95rem; font-weight:bold; color:${count.multiple > 0 ? '#0d47a1' : '#94a3b8'};">${count.multiple}</div>
-            <div style="font-size:0.68rem; color:var(--text-sub); margin-top:2px;">多选</div>
+            <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">多选</div>
           </div>
           <div style="background:var(--input-bg); border-radius:12px; padding:8px 2px; text-align:center;">
             <div style="font-size:0.95rem; font-weight:bold; color:${count.judge > 0 ? '#0d47a1' : '#94a3b8'};">${count.judge}</div>
-            <div style="font-size:0.68rem; color:var(--text-sub); margin-top:2px;">判断</div>
+            <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">判断</div>
           </div>
           <div style="background:var(--input-bg); border-radius:12px; padding:8px 2px; text-align:center;">
             <div style="font-size:0.95rem; font-weight:bold; color:${count.fill > 0 ? '#0d47a1' : '#94a3b8'};">${count.fill}</div>
-            <div style="font-size:0.68rem; color:var(--text-sub); margin-top:2px;">填空</div>
+            <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">填空</div>
           </div>
           <div style="background:var(--input-bg); border-radius:12px; padding:8px 2px; text-align:center;">
             <div style="font-size:0.95rem; font-weight:bold; color:${count.short > 0 ? '#0d47a1' : '#94a3b8'};">${count.short}</div>
-            <div style="font-size:0.68rem; color:var(--text-sub); margin-top:2px;">简答</div>
+            <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">简答</div>
           </div>
           <div style="background:var(--input-bg); border-radius:12px; padding:8px 2px; text-align:center;">
             <div style="font-size:0.95rem; font-weight:bold; color:${count.essay > 0 ? '#0d47a1' : '#94a3b8'};">${count.essay}</div>
-            <div style="font-size:0.68rem; color:var(--text-sub); margin-top:2px;">论述</div>
+            <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">论述</div>
           </div>
         </div>
         ${reviewBanner}
@@ -2610,7 +2632,10 @@ var tomatoHtml = `
                                </div>
         
                 <div class="daily-card" onclick="openDailyPicker()">
-                  <div class="daily-icon" style="flex-direction:column;gap:1px;line-height:1.05;"><div style="font-size:0.6rem;opacity:.9;">${new Date().getMonth()+1}月</div><div style="font-size:1.05rem;font-weight:bold;">${new Date().getDate()}</div></div>
+                  <div class="daily-icon" style="flex-direction:column;gap:1px;line-height:1.05;">
+                    <div style="font-size:0.6rem;opacity:.9;">${new Date().getMonth() + 1}月</div>
+                    <div style="font-size:1.05rem;font-weight:bold;">${new Date().getDate()}</div>
+                  </div>
                   <div class="daily-main">
                     <div class="daily-title">每日一练</div>
                     <div class="daily-sub">随机 10 / 20 题 · 错题优先，一天一组更好坚持</div>
@@ -2643,26 +2668,24 @@ var tomatoHtml = `
                   <div class="menu-btn" onclick="openStudyStats()" style="flex:1; min-width:0;">📈 学习数据</div>
                 </div>
               </div>
-      </div>
             `;
           }
         
           var foldMyBanks = foldState['mybanks'] ? 'collapsed' : '';
-          html += `<div class="hw-side">`;
           html += `<div class="card"><div class="fold-header ${foldMyBanks}" onclick="toggleFold('mybanks')" style="border-radius:8px;margin-bottom:6px;"><span>📚 我的题库</span><span style="display:flex;align-items:center;gap:10px;"><button onclick="event.stopPropagation();mergeSelectedBanks()" style="padding:3px 8px;font-size:0.72rem;border:1px solid #0d47a1;background:transparent;color:#0d47a1;border-radius:6px;cursor:pointer;">🔗 合并</button><button onclick="event.stopPropagation();clearAllBanks()" style="padding:3px 8px;font-size:0.72rem;border:1px solid #c32a1e;background:transparent;color:#c32a1e;border-radius:6px;cursor:pointer;">🗑️ 清空全部</button><span class="fold-icon">▼</span></span></div>`;
           html += `<div class="panel-content ${foldMyBanks}" id="fold_mybanks" style="padding-left:0;padding-right:0;">`;
           if (bankEntries.length === 0) { html += `<div style="text-align:center;color:#94a3b8;font-size:0.9rem;padding:20px;">暂无题库</div>`; }
           else {
             // ★ 卡片化题库网格
-            html += `<div class="bank-grid" style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 10px;">`;
+            html += `<div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 10px;">`;
             for (var i = 0; i < bankEntries.length; i++) {
               var id = bankEntries[i]; var b = allBanks[id]; var isAct = id === activeBankId;
               var selOn = bankMergeSel[id] ? true : false;
               html += `
-                <div class="bank-card ${isAct ? 'active' : ''}" onclick="switchBank('${id}')" style="position:relative; padding:12px 10px 30px; background:var(--card-bg); border:2px solid ${isAct?'#0d47a1':'var(--border-color)'}; border-radius:12px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:96px; overflow:hidden; box-sizing:border-box;">
+                <div class="bank-card ${isAct ? 'active' : ''}" onclick="switchBank('${id}')" style="position:relative; padding:12px 10px 32px; background:var(--card-bg); border:2px solid ${isAct?'#0d47a1':'var(--border-color)'}; border-radius:12px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:104px; overflow:hidden; box-sizing:border-box;">
                   <div id="bsel_${id}" onclick="event.stopPropagation();toggleBankSelect('${id}')" style="position:absolute; top:6px; left:6px; width:18px; height:18px; line-height:16px; border-radius:6px; border:1.5px solid ${selOn?'#0d47a1':'#94a3b8'}; background:${selOn?'#0d47a1':'transparent'}; color:#fff; font-size:0.7rem; text-align:center; font-weight:bold;">${selOn?'✓':''}</div>
                   <div style="font-weight:bold;font-size:0.82rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 6px;">${isAct ? '✅ ' : '📁 '}${b.name}</div>
-                  <div style="font-size:0.72rem;color:var(--text-sub);margin-top:4px;">共 ${b.questions.length} 题</div>
+                  <div style="font-size:0.72rem;color:var(--text-sub);margin-top:6px;">共 ${b.questions.length} 题</div>
                   <div style="position:absolute; left:0; right:0; bottom:0; display:flex; align-items:stretch; border-top:1px solid var(--border-color); background:var(--input-bg);">
                      <button type="button" style="flex:1;padding:6px 0;border:none;background:transparent;color:#0d47a1;font-size:0.7rem;font-weight:bold;cursor:pointer;" onclick="event.stopPropagation();renameBank('${id}')">✏️ 改名</button>
                      <span style="width:1px;background:var(--border-color);"></span>
@@ -2679,10 +2702,10 @@ var tomatoHtml = `
             <button class="btn btn-primary" style="flex:1;" onclick="goToImport()">➕ 导入题库</button>
             <button class="btn btn-outline" style="flex:1;color:#0d47a1;border-color:#0d47a1;" onclick="exportUserData()">📤 备份存档</button>
           </div>`;
-          html += `<button class="btn btn-outline btn-block" style="margin:10px 12px 0; color:#10b981; border-color:#10b981;" onclick="importUserData()">📥 恢复历史存档</button>`;
+          html += `<button class="btn btn-outline" style="display:flex; width:calc(100% - 24px); margin:10px 12px 0; padding:10px 8px; font-size:0.85rem; color:#10b981; border-color:#10b981; white-space:normal; line-height:1.3;" onclick="importUserData()">📥 恢复历史存档</button>`;
           
           html += `</div></div>`;
-          html += `<div class="banner"><b>🔒 隐私安全提示：</b>本系统采用浏览器本地存储，题库与做题记录不上传云端。请妥善保管好您的注册码，切勿转发给他人。</div><div class="footer">技术支持：秦十三郎</div></div></div>`;
+          html += `<div class="banner"><b>🔒 隐私安全提示：</b>本系统采用本地离线存储，不涉及上传云端，绝对安全。请放心使用，妥善保管好您的注册码。</div><div class="footer">技术支持：秦十三郎</div>`;
           appContainer.innerHTML = html;
 		    // 刷新番茄钟状态
 		    updateTomatoUI();
@@ -2791,14 +2814,10 @@ function toggleFavorite(key, oldId){
 function openFavReview() { if (!guardGate()) return; currentMode = 'favReview'; render(); }
 function renderFavReview() {
   try {
-    var qs = activeBankId && allBanks[activeBankId] ? allBanks[activeBankId].questions : [];
-    var favQs = [];
-    for (var i = 0; i < qs.length; i++) {
-      try { if (isFav(qs[i])) favQs.push(qs[i]); } catch(e) {}
-    }
+    var favQs = getAllFavQuestions();
 
     if (favQs.length === 0) {
-      appContainer.innerHTML = `<div style="margin-bottom:10px;"><button class="btn btn-outline" onclick="currentMode='home';render()">返回</button></div><div class="card" style="text-align:center;padding:30px;">🔖 当前题库暂无收藏题目</div>`;
+      appContainer.innerHTML = `<div style="margin-bottom:10px;"><button class="btn btn-outline" onclick="currentMode='home';render()">⬅ 返回</button></div><div class="card" style="text-align:center;padding:30px;">🔖 当前题库暂无收藏题目</div>`;
       return;
     }
 
@@ -2812,7 +2831,7 @@ function renderFavReview() {
         <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="currentMode='home';render()">返回</button>
         <div class="q-progress" style="font-size:0.9rem;">收藏夹 (${favQs.length})</div>
       </div>
-      <div class="toolbar-actions" style="gap:8px;">
+      <div class="toolbar-actions">
         <button class="btn btn-outline btn-small" onclick="toggleFavBrowse()">翻页</button>
         <button class="btn btn-outline btn-small" onclick="openFavSheet()">答题卡</button>
         <button class="btn btn-danger btn-small" onclick="clearAllFav()">剔除</button>
@@ -2822,8 +2841,9 @@ function renderFavReview() {
     html += `<div id="favScrollContainer" style="overflow-y:auto; -webkit-overflow-scrolling:touch; height:calc(100vh - 140px); padding-bottom:20px;">`;
     for (var i = 0; i < favQs.length; i++) {
       try {
-        var q = favQs[i];
-        if (!q || !q.question) continue;
+        var qOrig = favQs[i];
+        if (!qOrig || !qOrig.question) continue;
+        var q = Object.assign({}, qOrig);
         if (!q.options) q.options = [];
         if (!q.answer) q.answer = [];
         if (q.type === 'judge' && q.options.length === 0) q.options = ['正确', '错误'];
@@ -2842,7 +2862,7 @@ function renderFavReview() {
           optHtml = `<div class="subjective-answer"><div class="sa-title">📝 参考答案</div><div class="sa-content">${ansDisplay}</div></div>`;
         }
 
-        var favKey = typeof qFavKey === 'function' ? qFavKey(q) : '';
+        var favKey = typeof qFavKey === 'function' ? qFavKey(qOrig) : '';
         var qid = q.id || '';
 
         html += `<div class="card review-item" id="fav-item-${i}" data-idx="${i}" style="scroll-margin-top:10px;">
@@ -2950,10 +2970,10 @@ function jumpFav(idx) {
 function renderFavPage() {
   try {
     var qs = activeBankId && allBanks[activeBankId] ? allBanks[activeBankId].questions : [];
-    var favQs = qs.filter(function(q){ return isFav(q); });
+    var favQs = getAllFavQuestions();
     if (!window.favPageIndex) window.favPageIndex = 0;
     if (window.favPageIndex >= favQs.length) window.favPageIndex = 0;
-    var q = favQs[window.favPageIndex];
+    var qOrig = favQs[window.favPageIndex]; var q = Object.assign({}, qOrig);
     var tName = TYPE_NAMES[q.type] || '未知';
     var isSubj = isSubjective(q.type);
     var ansDisplay = isSubj ? (typeof q.answer === 'string' ? q.answer : q.answer.join('；')) : q.answer.map(function(x){ return String.fromCharCode(65+x); }).join(', ');
@@ -2974,7 +2994,7 @@ function renderFavPage() {
           <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="currentMode='home';render()">返回</button>
           <div class="q-progress" style="font-size:0.9rem;">${window.favPageIndex+1} / ${favQs.length}</div>
         </div>
-        <div class="toolbar-actions" style="gap:8px;">
+        <div style="display:flex; gap:8px; align-items:center;">
           <button class="btn btn-outline btn-small" onclick="toggleFavBrowse()">滑动</button>
           <button class="btn btn-outline btn-small" onclick="openFavSheet()">答题卡</button>
         </div>
@@ -2982,7 +3002,7 @@ function renderFavPage() {
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
           <span class="tag" style="background:#f59e0b; margin-bottom:0;">${tName} · 收藏查看</span>
-          <button class="fav-star on" style="float:none; margin:0;" onclick="toggleFavorite('${qFavKey(q)}','${q.id||''}')">⭐ 取消收藏</button>
+          <button class="fav-star on" style="float:none; margin:0;" onclick="toggleFavorite('${qFavKey(qOrig)}','${q.id||''}')">⭐ 取消收藏</button>
         </div>
         <div class="q-text" style="padding-right:0;">${q.question}</div>
         ${optsHtml}
@@ -3194,13 +3214,13 @@ function renderStudyStats() {
     var day = days[k]; var h = Math.round(day.done / maxDone * 70);
     var acc = day.done > 0 ? Math.round(day.correct / day.done * 100) : 0;
     bars += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:110px;">
-      <div style="font-size:0.68rem;color:var(--text-main);font-weight:bold;margin-bottom:3px;">${day.done}</div>
+      <div style="font-size:0.72rem;color:var(--text-main);font-weight:bold;margin-bottom:3px;">${day.done}</div>
       <div style="width:58%;background:${day.done===0 ? 'var(--border-color)' : 'linear-gradient(180deg,#0d47a1,#1e88e5)'};border-radius:4px 4px 0 0;height:${Math.max(3,h)}px;"></div>
-      <div style="font-size:0.65rem;color:var(--text-sub);margin-top:4px;">${day.label}</div>
-      <div style="font-size:0.62rem;color:#10b981;font-weight:bold;">${acc}%</div>
+      <div style="font-size:0.72rem;color:var(--text-sub);margin-top:4px;">${day.label}</div>
+      <div style="font-size:0.7rem;color:#10b981;font-weight:bold;">${acc}%</div>
     </div>`;
   }
-  var html = `<div style="margin-bottom:12px;"><button class="btn btn-outline" onclick="currentMode='home';render()">返回</button></div>`;
+  var html = `<div style="margin-bottom:12px;"><button class="btn btn-outline" onclick="currentMode='home';render()">⬅ 返回</button></div>`;
   html += `<div class="card"><div class="title">📈 学习数据总览</div>
     <div class="stats">
       <div class="stat-item"><div class="stat-num">${totalDone}</div><div class="stat-label">累计做题</div></div>
@@ -3229,7 +3249,7 @@ function renderStudyStats() {
       </div>`;
     });
   }
-  var weakTip = (weakest && weakest.done > 0) ? `<div style="margin-top:10px;padding:10px;background:#fef2f2;border-radius:8px;font-size:0.82rem;color:#b91c1c;">⚠️ 薄弱提醒：「${weakest.name}」正确率最低（${weakest.acc}%），建议优先针对性练习。<div style="margin-top:8px;"><button class="btn btn-primary btn-small" onclick="startWeakPractice('${weakest.tp}')" style="width:100%;">💪 立即专练这个题型</button></div></div>` : '';
+  var weakTip = (weakest && weakest.done > 0) ? `<div style="margin-top:10px;padding:10px;background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.28);border-radius:8px;font-size:0.85rem;color:#ef4444;">⚠️ 薄弱提醒：「${weakest.name}」正确率最低（${weakest.acc}%），建议优先针对性练习。<div style="margin-top:8px;"><button class="btn btn-primary btn-small" onclick="startWeakPractice('${weakest.tp}')" style="width:100%;">💪 立即专练这个题型</button></div></div>` : '';
   html += `<div class="card"><div class="title">🎯 分题型正确率</div>${typeBars}${weakTip}</div>`;
 
   // ★ 本题库答案分布 + 蒙题概率 + 记忆方法
@@ -3361,14 +3381,17 @@ function startExamWrongPractice() {
   if (!examWrongList || examWrongList.length === 0) return showToast('本次没有错题', true);
   practiceQuestions = examWrongList.map(function(q){ var c = JSON.parse(JSON.stringify(q)); c.isAnswered = false; c.streak = 0; return c; });
   practiceIndex = 0; practiceSelections = []; isWrongPracticeMode = false;
+  practiceSource = 'examwrong';
   currentMode = 'practice'; savePracticeProgress(); render();
 }
 
 /* ===== 搜题 ===== */
 function openSearch() {
-  searchKeyword = ''; searchType = 'all'; var mask = document.createElement('div'); mask.className = 'search-mask'; mask.id = 'searchModal';
+  var last = window._lastSearch || null;
+  searchKeyword = last ? last.keyword : ''; searchType = last ? last.type : 'all';
+  var mask = document.createElement('div'); mask.className = 'search-mask'; mask.id = 'searchModal';
   mask.innerHTML = `<div class="search-box">
-    <div class="search-header"><h3>🔍 题库搜索</h3><button class="btn btn-outline" style="padding:4px 10px; font-size:0.85rem;" onclick="document.body.removeChild(document.getElementById('searchModal'))">关闭</button></div>
+    <div class="search-header"><h3>🔍 题库搜索</h3><button class="btn btn-outline" style="padding:4px 10px; font-size:0.85rem;" onclick="closeSearchModal()">关闭</button></div>
     <div class="search-input-group">
       <input type="text" id="searchInput" placeholder="输入题目或笔记关键字..." oninput="doSearch()">
       <div class="search-filters">
@@ -3381,7 +3404,28 @@ function openSearch() {
     </div>
     <div class="search-results" id="searchResults"><div style="text-align:center; color:#94a3b8; margin-top:20px;">请输入关键字开始搜索...</div></div>
   </div>`;
-  document.body.appendChild(mask); setTimeout(function(){ document.getElementById('searchInput').focus(); }, 100);
+  document.body.appendChild(mask);
+  var inp = document.getElementById('searchInput');
+  if (inp && searchKeyword) { inp.value = searchKeyword; doSearch(); }
+  setTimeout(function(){ var el = document.getElementById('searchInput'); if (el) el.focus(); }, 100);
+}
+
+// 关闭搜索框：如果是从搜题结果点进题目后再回来的，关闭时退出到首页（不提示保存记录）
+function closeSearchModal() {
+  var m = document.getElementById('searchModal'); if (m && m.parentNode) m.parentNode.removeChild(m);
+  if (searchNavActive && (currentMode === 'recite' || currentMode === 'practice')) {
+    searchNavActive = false;
+    try { localStorage.removeItem('xjt_practice_progress'); } catch (e) {}
+    window._randomOptCache = {};
+    currentMode = 'home';
+    render();
+  }
+}
+
+// 搜题模式看完题点“退出”：回到搜题界面（保留上次关键字和结果），可继续搜题，不提示保存记录
+function reopenSearchFromQuestion() {
+  if (document.getElementById('searchModal')) return;
+  openSearch();
 }
 
 function setSearchType(type) {
@@ -3397,6 +3441,7 @@ function doSearch() {
   
   var qs = activeBankId ? allBanks[activeBankId].questions : [];
   var results = []; 
+  var notesAll = null;
   
   for (var i = 0; i < qs.length; i++) { 
     var q = qs[i]; 
@@ -3406,33 +3451,42 @@ function doSearch() {
       results.push({ q: q, matchType: '题目' }); 
       continue;
     }
-    var note = getNotes()[getQKeyForNote(q)];
+    if (!notesAll) { try { notesAll = getNotes(); } catch(e) { notesAll = {}; } }
+    var note = notesAll[getQKeyForNote(q)];
     if (note && note.text && note.text.indexOf(keyword) > -1) {
       results.push({ q: q, matchType: '笔记' });
     }
   }
+  
+  window._lastSearch = { keyword: keyword, type: searchType, results: results };
   
   if (results.length === 0) { resDiv.innerHTML = '<div style="text-align:center; color:#ef4444; margin-top:20px;">没有找到相关题目或笔记...</div>'; return; }
   
   var html = ''; 
   for (var j = 0; j < results.length; j++) { 
     var r = results[j]; var tName = TYPE_NAMES[r.q.type] || '未知'; 
-    html += `<div class="search-item" onclick="jumpToSearchResult(${qs.indexOf(r.q)})">
+    html += `<div class="search-item" onclick="jumpToSearchResult(${j})">
       <div class="s-title">${r.q.question}</div>
-      <div class="s-type" style="color:${r.matchType==='笔记'?'#f59e0b':'#64748b'};">[${r.matchType}匹配] 题型：${tName}</div>
+      <div class="s-type" style="color:${r.matchType==='笔记'?'#f59e0b':'#64748b'};">[${r.matchType}匹配] 题型：${tName} · 第 ${j+1} 题</div>
     </div>`; 
   }
   resDiv.innerHTML = html;
 }
-function jumpToSearchResult(idx) { 
-  document.body.removeChild(document.getElementById('searchModal')); 
-  practiceQuestions = allBanks[activeBankId].questions.slice(); 
-  practiceIndex = idx; 
-  practiceSelections = []; 
-  isWrongPracticeMode = false; 
-  currentMode = 'recite'; 
+function jumpToSearchResult(idx) {
+  var searchEl = document.getElementById('searchModal');
+  if (searchEl && searchEl.parentNode) searchEl.parentNode.removeChild(searchEl);
+  var last = window._lastSearch;
+  if (!last || !last.results || !last.results.length) return;
+  var list = last.results.map(function(r){ return r.q; });
+  practiceQuestions = list;
+  practiceIndex = Math.max(0, Math.min(idx, list.length - 1));
+  practiceSelections = [];
+  isWrongPracticeMode = false;
+  practiceSource = 'search';
+  searchNavActive = true;
+  currentMode = 'recite';
   installBackGuard();
-  render(); 
+  render();
 }
 /* ===== 答题卡：练习模式对错配色 ===== */
 function buildSheetHtml(questions, currentIdx, selections, type) {
@@ -3570,14 +3624,15 @@ function buildMarkSvg(isRight) {
 }
 
 function buildQuestionHtml(q, sels, showAns, isReciteJudge) {
-  if (q.type === 'judge' && (!q.options || q.options.length === 0)) q.options = ['正确', '错误'];
   if (isSubjective(q.type)) {
     var ansText = typeof q.answer === 'string' ? q.answer : (Array.isArray(q.answer) ? q.answer.join('；') : '');
     if (!showAns) return `<div class="subjective-answer" style="border-color:var(--border-color);"><div class="sa-title" style="color:var(--text-sub);">📝 本题为主观题，请自行作答</div></div>`;
-    return `<div class="subjective-answer"><div class="sa-title">📝 参考答案</div><div class="sa-content">${ansText}</div></div>`;
+    return `<div class="subjective-answer"><div class="sa-title">📝 参考答案</div><div class="sa-content">${escapeHtmlText(ansText)}</div></div>`;
   }
 
   var renderQ = JSON.parse(JSON.stringify(q));
+  // 判断题没有选项时只给渲染副本补默认选项，不改动题库原题（避免影响收藏/笔记的内容指纹）
+  if (renderQ.type === 'judge' && (!renderQ.options || renderQ.options.length === 0)) renderQ.options = ['正确', '错误'];
   
   // ★ 核心修复：使用缓存键，保证每次重渲染时选项顺序一致
   if (randomOptionsMode && (renderQ.type === 'single' || renderQ.type === 'multiple')) {
@@ -3610,7 +3665,7 @@ function buildQuestionHtml(q, sels, showAns, isReciteJudge) {
         markHtml = '<span class="opt-mark" data-mark="' + (isRightMark ? 'tick' : 'cross') + '">' + buildMarkSvg(isRightMark) + '</span>';
       }
     }
-    optsHtml += `<div class="${cls}" ${clickAction}><div class="opt-prefix">${String.fromCharCode(65+i)}</div><div>${renderQ.options[i]}</div>${markHtml}</div>`;
+    optsHtml += `<div class="${cls}" ${clickAction}><div class="opt-prefix">${String.fromCharCode(65+i)}</div><div>${escapeHtmlText(renderQ.options[i])}</div>${markHtml}</div>`;
   }
   return optsHtml;
 }
@@ -3626,7 +3681,8 @@ function buildAnalysisHtml(q, sels, showAns, forceOriginal) {
   var ansDisplay = isSubjective(q.type)
     ? (typeof q.answer === 'string' ? q.answer : (q.answer || []).join('；'))
     : ans.map(function(i){ return String.fromCharCode(65+i); }).join(', ');
-  return `<div class="analysis show ${isCorrect ? 'success' : 'error'}"><div style="font-weight:bold;margin-bottom:5px;">正确答案：<span style="color:#10b981;">${ansDisplay}</span></div>${q.analysis ? `<div style="margin-top:8px; font-weight:bold; color:#0d47a1;">解析：</div><div style="color:var(--text-main); margin-top:4px;">${q.analysis}</div>` : ''}</div>`;
+  var analysisHtml = q.analysis ? escapeHtmlText(q.analysis) : '';
+  return `<div class="analysis show ${isCorrect ? 'success' : 'error'}"><div style="font-weight:bold;margin-bottom:5px;">正确答案：<span style="color:#10b981;">${ansDisplay}</span></div>${analysisHtml ? `<div style="margin-top:8px; font-weight:bold; color:#0d47a1;">解析：</div><div style="color:var(--text-main); margin-top:4px;">${analysisHtml}</div>` : ''}</div>`;
 }
 
 function renderPractice() {
@@ -3647,16 +3703,7 @@ function renderPractice() {
   if (!isNoteMarkMode) {
     var traps = checkTrapWords(q.question);
     if (traps.length > 0) {
-      var tempDiv = document.createElement('div');
-      tempDiv.innerText = q.question;
-      var safeText = tempDiv.innerHTML;
-      for (var t = 0; t < traps.length; t++) {
-        var word = traps[t];
-        var safeWord = escapeRegExp(word);
-        var reg = new RegExp(safeWord, 'g');
-        safeText = safeText.replace(reg, function(m){ return '<span style="color:#dc2626; font-weight:bold; text-decoration:underline;">' + m + '</span>'; });
-      }
-      qTextHtml = safeText;
+      qTextHtml = highlightTrapWordsHtml(q.question, traps);
     }
   }
 
@@ -3666,12 +3713,10 @@ function renderPractice() {
   var targetStreak = parseInt(localStorage.getItem('xjt_streak_target')) || 5;
   var streakHtml = isWrongPracticeMode ? `<span style="font-size:0.8rem;color:#ef4444;font-weight:bold; cursor:pointer;" onclick="showStreakSetting()">🔥连对: ${q.streak||0}/${targetStreak} ⚙️</span>` : '';
   
-  var sheetHtml = buildSheetHtml(practiceQuestions, practiceIndex, practiceSelections, 'practice');
+  var sheetHtml = '<div id="sheetBody"></div>';
+  window._sheetBuilder = function() { return buildSheetHtml(practiceQuestions, practiceIndex, practiceSelections, 'practice'); };
   var feedbackAnim = ''; // 对错改用选项行上的 ✓/✗ 标注，不再盖大章
-  var multiConfirmBtn = '';
-  if (!showAns && q.type === 'multiple') {
-    multiConfirmBtn = `<button class="btn btn-primary" onclick="confirmMultiPractice()" ${sels.length===0?'disabled style="opacity:0.5"':''}>确认答案</button>`;
-  }
+  var multiConfirmBtn = ''; // 已取消“确认答案”按钮：点下一题即视为提交所选答案
 
   // 纠错横幅
   var corr = getCorrections()[getQKeyForNote(q)];
@@ -3696,7 +3741,7 @@ function renderPractice() {
        <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="openSheet()">答题卡</button>
      </div>
     </div>
-    <div class="card" style="position:relative;">${qWatermarkHtml()}
+    <div class="card" style="position:relative;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <span class="tag" style="margin-bottom:0;">${typeName}</span>
         <div style="display:flex; align-items:center; gap:8px;">
@@ -3727,7 +3772,6 @@ function renderPractice() {
         ${multiConfirmBtn}
         <button class="btn btn-primary" onclick="nextPractice()">${practiceIndex === practiceQuestions.length-1 ? '完成' : '下一题 ➡'}</button>
       </div>
-      <div class="kbd-hint"><span><kbd>A</kbd>~<kbd>D</kbd> 或 <kbd>1</kbd>~<kbd>4</kbd> 选答案</span><span><kbd>Enter</kbd> 下一题</span><span><kbd>←</kbd><kbd>→</kbd> 切题</span><span><kbd>Esc</kbd> 关闭弹窗</span></div>
     </div>
     <div id="sheetModal" class="sheet-mask" style="display:none;" onclick="closeSheet(event)">
       <div class="sheet-content" onclick="event.stopPropagation()">
@@ -3752,7 +3796,7 @@ function openSimilarModal() {
   }
   var simHtml = '';
   for (var s = 0; s < similar.length; s++) {
-    var sq = similar[s].q;
+    var sq = Object.assign({}, similar[s].q);
     if (sq.type === 'judge' && (!sq.options || sq.options.length === 0)) sq.options = ['正确', '错误'];
     var optsHtml = '';
     if (isSubjective(sq.type)) {
@@ -3801,7 +3845,8 @@ function renderRecite() {
   var sels = practiceSelections[practiceIndex] || [];
   var optsHtml = buildQuestionHtml(q, sels, true, false);
   var typeName = TYPE_NAMES[q.type] || '未知题型';
-  var sheetHtml = buildSheetHtml(practiceQuestions, practiceIndex, practiceSelections, 'recite');
+  var sheetHtml = '<div id="sheetBody"></div>';
+  window._sheetBuilder = function() { return buildSheetHtml(practiceQuestions, practiceIndex, practiceSelections, 'recite'); };
   
   var filterHtml = '';
   if (q.type === 'judge') {
@@ -3825,22 +3870,19 @@ function renderRecite() {
   var noteBadgeHtml = buildNoteBadge(q);
 
   appContainer.innerHTML = `
-    <div class="toolbar" style="padding:10px;">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="confirmExitPractice()">⬅ 退出</button>
-        <div class="q-progress" style="font-size:0.9rem;">${practiceIndex+1} / ${practiceQuestions.length}</div>
-      </div>
-      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
-        <button class="btn btn-outline btn-small" onclick="toggleReciteBrowse()">📜 滑动</button>
-        <button class="btn btn-outline btn-small" style="border-color:#cbd5e1;" onclick="openNoteDrawer()">📝 笔记</button>
-        <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="openSheet()">答题卡</button>
-		          <!-- ★ 新增：加入对比按钮 -->
-		          <button class="btn btn-outline btn-small" style="padding:4px 8px; border-color:#cbd5e1;" onclick="toggleCompareBook(practiceQuestions[practiceIndex])">
-		            ${compareBook.some(function(cq){ return getQKeyForNote(cq) === getQKeyForNote(q); }) ? '⚖️ 已对比' : '⚖️ 对比'}
-		          </button>
+    <div class="toolbar" style="padding:8px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:4px; flex:1; min-width:0;">
+        <button class="btn btn-outline" style="padding:5px 8px;font-size:0.8rem;white-space:nowrap;" onclick="confirmExitPractice()">⬅ 退出</button>
+        <div class="q-progress" style="font-size:0.82rem;white-space:nowrap;">${practiceIndex+1} / ${practiceQuestions.length}</div>
+        <div style="display:flex; gap:4px; align-items:center; flex:0 0 auto;">
+          <button class="btn btn-outline btn-small" style="padding:5px 6px;font-size:0.78rem;" title="滑动查看" onclick="toggleReciteBrowse()">📜</button>
+          <button class="btn btn-outline btn-small" style="padding:5px 6px;font-size:0.78rem;border-color:#cbd5e1;" title="笔记" onclick="openNoteDrawer()">📝</button>
+          <button class="btn btn-outline btn-small" style="padding:5px 6px;font-size:0.78rem;" onclick="openSheet()">答题卡</button>
+          <button class="btn btn-outline btn-small" style="padding:5px 6px;font-size:0.78rem;border-color:#cbd5e1;" title="易混题对比" onclick="toggleCompareBook(practiceQuestions[practiceIndex])">⚖️</button>
+        </div>
       </div>
     </div>
-    <div class="card">${qWatermarkHtml()}
+    <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
         <span class="tag" style="background:#10b981; margin-bottom:0;">${typeName} · 背题模式</span>
         <button class="fav-star ${isFav(q)?'on':''}" style="float:none; margin:0;" onclick="toggleFavorite('${qFavKey(q)}','${q.id||''}')">${isFav(q)?'⭐ 已收藏':'☆ 收藏'}</button>
@@ -3857,7 +3899,6 @@ function renderRecite() {
         <button class="btn btn-outline" onclick="prevPractice()" ${practiceIndex===0?'disabled style="opacity:0.5"':''}>⬅ 上一题</button>
         <button class="btn btn-primary" onclick="nextPractice()">${practiceIndex === practiceQuestions.length-1 ? '完成' : '下一题 ➡'}</button>
       </div>
-      <div class="kbd-hint"><span><kbd>←</kbd><kbd>→</kbd> 或 <kbd>Enter</kbd> 切换题目</span><span><kbd>Esc</kbd> 关闭答题卡</span></div>
     </div>
     <div id="sheetModal" class="sheet-mask" style="display:none;" onclick="closeSheet(event)">
       <div class="sheet-content" onclick="event.stopPropagation()">
@@ -3882,7 +3923,7 @@ function openSheet() {
   var modal = document.getElementById('sheetModal');
   if (!modal) return;
   var content = modal.querySelector('.sheet-content');
-  // 答题卡统一补一个关闭按钮（多页面共用，不用逐处改模板）
+  // 答题卡统一补一个关闭按钮（8 个页面共用，不用逐处改模板）
   if (content && !content.querySelector('.sheet-close')) {
     var title = content.querySelector('.sheet-title');
     if (title) {
@@ -3894,6 +3935,10 @@ function openSheet() {
     }
   }
   if (content) content.scrollTop = 0; // 每次打开都从头看，不在上次停的位置
+  var sheetBodyEl = document.getElementById('sheetBody');
+  if (sheetBodyEl && typeof window._sheetBuilder === 'function') {
+    try { sheetBodyEl.innerHTML = window._sheetBuilder(); } catch (e) {}
+  }
   modal.style.display = 'flex';
   setTimeout(function(){ modal.classList.add('show'); }, 10);
   // 打开后自动滚到当前这一题附近，省得自己翻
@@ -3917,9 +3962,9 @@ function closeSheet(e) {
     setTimeout(function(){document.getElementById('sheetModal').style.display='none';},300);
   }
 }
-function jumpPractice(idx) { practiceIndex = idx; closeSheet({target:{id:'sheetModal'}}); savePracticeProgress(); render(); }
-function jumpRecite(idx) { practiceIndex = idx; savePracticeProgress(); closeSheet({target:{id:'sheetModal'}}); if (reciteBrowseMode === 'scroll') { setTimeout(function() { var el = document.getElementById('recite-item-' + idx); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 320); } else { render(); } }
-function prevPractice() { if(practiceIndex > 0) { practiceIndex--; savePracticeProgress(); render(); } }
+function jumpPractice(idx) { commitPracticeIfNeeded(); practiceIndex = idx; closeSheet({target:{id:'sheetModal'}}); savePracticeProgress(); render(); }
+function jumpRecite(idx) { practiceIndex = idx; savePracticeProgress(); closeSheet({target:{id:'sheetModal'}}); if (reciteBrowseMode === 'scroll') { setTimeout(function() { var el = document.getElementById('recite-item-' + idx); var cont = document.getElementById('reciteScrollContainer'); if (el && cont) { cont.scrollTop += (el.getBoundingClientRect().top - cont.getBoundingClientRect().top) - 4; } else if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 320); } else { render(); } }
+function prevPractice() { commitPracticeIfNeeded(); if(practiceIndex > 0) { practiceIndex--; savePracticeProgress(); render(); } }
 
 function selectPractice(idx) {
   if (currentMode === 'recite') return;
@@ -3931,7 +3976,8 @@ function selectPractice(idx) {
     var pos = sels.indexOf(idx);
     if (pos > -1) sels.splice(pos, 1); else sels.push(idx);
     practiceSelections[practiceIndex] = sels;
-    savePracticeProgress(); renderPractice();
+    savePracticeProgress();
+    if (!updateOptsSelectedDom(sels, q)) renderPractice();
   } else {
     practiceSelections[practiceIndex] = [idx];
     q.isAnswered = true;
@@ -3941,21 +3987,37 @@ function selectPractice(idx) {
     handlePracticeResult(q, isCorrect);
     savePracticeProgress();
     renderPractice();
-    if (autoShowAnswer && isCorrect && !isWrongPracticeMode && practiceIndex < practiceQuestions.length - 1) {
-      setTimeout(function() { nextPractice(); }, 1000);
+    if (autoShowAnswer && isCorrect && practiceIndex < practiceQuestions.length - 1) {
+      setTimeout(function() {
+        if (currentMode === 'practice' && practiceQuestions[practiceIndex] === q) nextPractice();
+      }, 900);
     }
   }
 }
 
-function confirmMultiPractice() {
+function confirmMultiPractice(silent) {
   var q = practiceQuestions[practiceIndex];
+  if (!q || q.isAnswered) return;
   q.isAnswered = true;
   addDoneQuestion(q.id);
   var sels = practiceSelections[practiceIndex] || [];
   var isCorrect = sameAnswer(sels, dispAnswer(q));
   handlePracticeResult(q, isCorrect);
   savePracticeProgress();
-  renderPractice();
+  if (!silent) renderPractice();
+}
+
+// 取消“确认答案”按钮后：点下一题/上一题/跳题时，已勾选但未判定的题按已选答案提交
+function commitPracticeIfNeeded() {
+  var q = practiceQuestions[practiceIndex];
+  if (!q || q.isAnswered || isSubjective(q.type)) return false;
+  var sels = practiceSelections[practiceIndex] || [];
+  if (!sels.length) return false;
+  if (q.type === 'multiple' || q.type === 'fill' || q.type === 'short' || q.type === 'essay') {
+    confirmMultiPractice(true);
+    return true;
+  }
+  return false;
 }
 
 function showStreakSetting() {
@@ -3990,6 +4052,7 @@ function changeStreakTarget(delta) {
 }
 
 function handlePracticeResult(q, isCorrect) {
+  playAnswerSound(!!isCorrect);
   var todayStr = new Date().toLocaleDateString();
   var stats = JSON.parse(localStorage.getItem('xjt_stats_'+todayStr) || '{"done":0,"correct":0}');
   stats.done++;
@@ -4053,6 +4116,12 @@ function handlePracticeResult(q, isCorrect) {
 }
 
 function nextPractice() {
+  var q = practiceQuestions[practiceIndex];
+  var wasPending = !!(q && !q.isAnswered && !isSubjective(q.type));
+  var committed = commitPracticeIfNeeded();
+  // 最后一题刚提交：先留在本题显示对错与解析，再点一次才结束
+  if (committed && wasPending && autoShowAnswer && practiceIndex >= practiceQuestions.length - 1) { renderPractice(); return; }
+  if (searchNavActive && practiceIndex >= practiceQuestions.length - 1) { showToast('已是搜索结果的最后一题，可点左上角“退出”返回搜题结果'); return; }
   if(practiceIndex < practiceQuestions.length) { practiceIndex++; savePracticeProgress(); render(); }
 }
 
@@ -4153,7 +4222,7 @@ function renderWrongHistory() {
   var curName = (activeBankId && allBanks[activeBankId]) ? allBanks[activeBankId].name : '（未选择题库）';
 
   if (!items.length) {
-    appContainer.innerHTML = `<div style="margin-bottom:12px;"><button class="btn btn-outline" onclick="currentMode='home';render()">返回</button></div>
+    appContainer.innerHTML = `<div style="margin-bottom:12px;"><button class="btn btn-outline" onclick="currentMode='home';render()">⬅ 返回</button></div>
       <div class="card" style="text-align:center;padding:30px;">🗂️ 还没有任何错题</div><div class="footer">技术支持：秦十三郎</div>`;
     return;
   }
@@ -4176,7 +4245,8 @@ function renderWrongHistory() {
 
   var html = `<div class="toolbar" style="padding:10px;">
     <div style="display:flex;align-items:center;gap:8px;">
-      <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="currentMode='home';render()">返回</button><!-- 历史错题计数已按需求移除 -->
+      <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="currentMode='home';render()">返回</button>
+      <!-- 计数已按需求移除 -->
     </div>
     <div class="toolbar-actions">
       <button class="btn btn-primary btn-small" style="padding:6px 10px;font-size:0.75rem;" onclick="extractAllWrongToCurrentBank()">一键提取</button>
@@ -4403,7 +4473,7 @@ function renderReview() {
     var allWrong = wrongBook.filter(function (w){ return w.bankId === activeBankId; });
 
     if (!allWrong || allWrong.length === 0) {
-      appContainer.innerHTML = `<div style="margin-bottom:10px;"><button class="btn btn-outline" onclick="currentMode='home';render()">返回</button></div><div class="card" style="text-align:center;padding:30px;">🎉 当前题库暂无错题</div>`;
+      appContainer.innerHTML = `<div style="margin-bottom:10px;"><button class="btn btn-outline" onclick="currentMode='home';render()">⬅ 返回</button></div><div class="card" style="text-align:center;padding:30px;">🎉 当前题库暂无错题</div>`;
       return;
     }
 
@@ -4412,7 +4482,7 @@ function renderReview() {
     window.reviewAllWrong = allWrong;
 
     if (!currentWrong || currentWrong.length === 0) {
-      appContainer.innerHTML = `<div style="margin-bottom:10px;"><button class="btn btn-outline" onclick="currentMode='home';render()">返回</button></div>${buildReviewFilterBar(allWrong)}<div class="card" style="text-align:center;padding:30px;">该筛选条件下暂无错题</div>`;
+      appContainer.innerHTML = `<div style="margin-bottom:10px;"><button class="btn btn-outline" onclick="currentMode='home';render()">⬅ 返回</button></div>${buildReviewFilterBar(allWrong)}<div class="card" style="text-align:center;padding:30px;">该筛选条件下暂无错题</div>`;
       return;
     }
 
@@ -4429,11 +4499,11 @@ function renderReview() {
         <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="currentMode='home';render()">返回</button>
         <div class="q-progress" style="font-size:0.9rem;">错题本 (${currentWrong.length})</div>
       </div>
-      <div class="toolbar-actions" style="gap:5px;">
-        <button class="btn btn-danger-ghost btn-small" style="padding:6px 8px;font-size:0.75rem;" onclick="clearAllWrong()">剔除</button>
-        <button class="btn btn-outline btn-small" style="padding:6px 8px;font-size:0.75rem;" onclick="exportWrongToPrint()">导出</button>
-        <button class="btn btn-outline btn-small" style="padding:6px 8px;font-size:0.75rem;" onclick="toggleReviewBrowse()">翻页</button>
-        <button class="btn btn-outline btn-small" style="padding:6px 8px;font-size:0.75rem;" onclick="openReviewSheet()">答题卡</button>
+      <div class="toolbar-actions" style="flex-wrap:nowrap; gap:3px;">
+        <button class="btn btn-danger-ghost btn-small" style="padding:6px 5px;font-size:0.72rem;" onclick="clearAllWrong()">剔除</button>
+        <button class="btn btn-outline btn-small" style="padding:6px 5px;font-size:0.72rem;" onclick="exportWrongToPrint()">导出</button>
+        <button class="btn btn-outline btn-small" style="padding:6px 5px;font-size:0.72rem;" onclick="toggleReviewBrowse()">翻页</button>
+        <button class="btn btn-outline btn-small" style="padding:6px 5px;font-size:0.72rem;" onclick="openReviewSheet()">答题卡</button>
       </div>
     </div>`;
     html += buildReviewFilterBar(allWrong);
@@ -4441,7 +4511,8 @@ function renderReview() {
     html += `<div id="reviewScrollContainer" style="overflow-y:auto; -webkit-overflow-scrolling:touch; height:calc(100vh - 190px); padding-bottom:20px;">`;
     for (var i = 0; i < currentWrong.length; i++) {
       try {
-        var q = currentWrong[i];
+        var qOrig = currentWrong[i];
+        var q = Object.assign({}, qOrig);
         if (!q || !q.question) continue; 
         if (!q.options) q.options = [];
         if (!q.answer) q.answer = [];
@@ -4615,7 +4686,7 @@ function swC(id, checked, label, onChangeFn){
 
   appContainer.innerHTML = `
     <div class="toolbar">
-      <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="currentMode='home';render()">返回</button>
+      <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="currentMode='home';render()">⬅ 返回</button>
       <div class="title" style="margin:0;border:none;padding:0;">模拟考试设置</div>
       <div style="width:50px;"></div>
     </div>
@@ -4769,12 +4840,12 @@ function startExam() {
     var val = parseInt(el.value);
     return isNaN(val) ? defaultVal : Math.max(0, val);
   }
-  examConfig.scoreSingle = getScoreVal('single', 2);
-  examConfig.scoreMultiple = getScoreVal('multiple', 4);
-  examConfig.scoreJudge = getScoreVal('judge', 2);
-  examConfig.scoreFill = getScoreVal('fill', 5);
-  examConfig.scoreShort = getScoreVal('short', 10);
-  examConfig.scoreEssay = getScoreVal('essay', 20);
+  examConfig.scoreSingle = getScoreVal('single', 1);
+  examConfig.scoreMultiple = getScoreVal('multiple', 1);
+  examConfig.scoreJudge = getScoreVal('judge', 1);
+  examConfig.scoreFill = getScoreVal('fill', 1);
+  examConfig.scoreShort = getScoreVal('short', 1);
+  examConfig.scoreEssay = getScoreVal('essay', 1);
   examConfig.numSingle = getNumVal('single', 20);
   examConfig.numMultiple = getNumVal('multiple', 10);
   examConfig.numJudge = getNumVal('judge', 20);
@@ -4783,8 +4854,10 @@ function startExam() {
   examConfig.numEssay = getNumVal('essay', 0);
   saveLS('xjt_exam_config', JSON.stringify(examConfig));
 
-  var mins = parseInt(document.getElementById('ex_time').value) || 60;
-  var passVal = (document.getElementById('ex_pass').value || '').trim();
+  var __tEl = document.getElementById('ex_time');
+  var mins = parseInt(__tEl && __tEl.value) || 60;
+  var __pEl = document.getElementById('ex_pass');
+  var passVal = ((__pEl && __pEl.value) || '').trim();
   var passInput = passVal === '' ? NaN : parseInt(passVal);
 
   var doneList = getDoneQuestions();
@@ -4890,21 +4963,18 @@ function renderExam() {
   var sels = examSelections[examIndex] || [];
   var typeName = TYPE_NAMES[q.type] || '未知';
   var answeredState = examAnswered[examIndex] || 0;
-  var reveal = examShowAnswer && answeredState > 0;
+  var reveal = !!examInstantFeedback && answeredState > 0;  // 开启“答题即时反馈”后，答完即显示答案与解析
   var optsHtml = buildQuestionHtml(q, sels, reveal, false);
 
   var m = Math.floor(examRemainingSeconds / 60);
   var s = examRemainingSeconds % 60;
   var timeStr = (m<10?'0':'')+m + ':' + (s<10?'0':'')+s;
 
-  var multiConfirmBtn = '';
-  if (!reveal && q.type === 'multiple' && !isSubjective(q.type)) {
-    multiConfirmBtn = `<button class="btn btn-primary" onclick="confirmExamMulti()" ${sels.length===0?'disabled style="opacity:0.5"':''}>确认答案</button>`;
-  }
+  var multiConfirmBtn = ''; // 已取消“确认答案”按钮：点下一题即视为提交所选答案
 
   var wrongExplain = '';
-  if (reveal && answeredState === 2 && examWrongExplain) {
-    wrongExplain = buildAnalysisHtml(q, sels, true);
+  if (reveal) {
+    wrongExplain = buildAnalysisHtml(q, sels, true);   // 即时反馈：答完显示正确答案与解析
   }
 
   appContainer.innerHTML = `
@@ -4920,10 +4990,10 @@ function renderExam() {
         <button class="btn btn-outline btn-small" onclick="confirmExitExam()">退出</button>
       </div>
     </div>
-    <div class="card">${qWatermarkHtml()}
+    <div class="card">
       <span class="tag">${typeName} (考试)</span>
       <button class="fav-star ${isFav(q)?'on':''}" style="float:right" onclick="toggleFavorite('${qFavKey(q)}','${q.id||''}')">${isFav(q)?'⭐ 已收藏':'☆ 收藏'}</button>
-      <div class="q-text">${q.question}</div>
+      <div class="q-text">${escapeHtmlText(q.question)}</div>
       ${optsHtml}
       ${wrongExplain}
       <div class="bottom-actions">
@@ -4931,7 +5001,6 @@ function renderExam() {
         ${multiConfirmBtn}
         <button class="btn btn-primary" onclick="nextExam()">${examIndex === examQuestions.length-1 ? '完成并检查' : '下一题 ➡'}</button>
       </div>
-      <div class="kbd-hint"><span><kbd>A</kbd>~<kbd>D</kbd> 或 <kbd>1</kbd>~<kbd>4</kbd> 选答案</span><span><kbd>Enter</kbd> 下一题</span><span><kbd>←</kbd><kbd>→</kbd> 切题</span><span><kbd>Esc</kbd> 关闭答题卡</span></div>
     </div>
     <div id="sheetModal" class="sheet-mask" style="display:none;" onclick="closeSheet(event)">
       <div class="sheet-content" onclick="event.stopPropagation()">
@@ -4979,33 +5048,34 @@ function selectExam(idx) {
     if (pos > -1) sels.splice(pos, 1); else sels.push(idx);
     examSelections[examIndex] = sels;
     examAnswered[examIndex] = 0;
-    renderExam();
+    if (!updateOptsSelectedDom(sels, q)) renderExam();
     return;
   }
 
   examSelections[examIndex] = [idx];
   examJudge(examIndex);        // 始终判定，记录状态
+  if (examInstantFeedback) playAnswerSound(examAnswered[examIndex] === 1);
   renderExam();
 
   // 合格线提前终止检查（无论是否开启即时反馈都检查）
   if (checkEarlyFail()) return;
+  // 开启“答题即时反馈”后：停留在本题显示答案与解析，由用户点“下一题”继续
+}
 
-  // 即时反馈：答对自动下一题
-  if (examInstantFeedback && examAnswered[examIndex] === 1 && examIndex < examQuestions.length - 1) {
-    setTimeout(function(){ if (currentMode === 'exam') nextExam(); }, 800);
-  }
+// 离开本题时，把已选但未判定的题（多选）按已选答案判定
+function commitExamIfNeeded() {
+  var q = examQuestions[examIndex];
+  if (!q || isSubjective(q.type)) return;
+  if ((examAnswered[examIndex] || 0) > 0) return;
+  var sels = examSelections[examIndex] || [];
+  if (!sels.length) return;
+  examJudge(examIndex);
+  if (examInstantFeedback) playAnswerSound(examAnswered[examIndex] === 1);
 }
 
 function confirmExamMulti() {
-  var q = examQuestions[examIndex];
-  var sels = examSelections[examIndex] || [];
-  if (sels.length === 0) return;
-  examJudge(examIndex);
+  commitExamIfNeeded();
   renderExam();
-  if (checkEarlyFail()) return;
-  if (examInstantFeedback && examAnswered[examIndex] === 1 && examIndex < examQuestions.length - 1) {
-    setTimeout(function(){ if (currentMode === 'exam') nextExam(); }, 800);
-  }
 }
 
 function checkEarlyFail() {
@@ -5044,12 +5114,23 @@ function showEarlyFailModal() {
   document.getElementById('failHome').onclick = function(){ document.body.removeChild(mask); currentMode='home'; render(); };
 }
 
-function prevExam() { if (examIndex > 0) { examIndex--; renderExam(); } }
+function prevExam() { commitExamIfNeeded(); if (examIndex > 0) { examIndex--; renderExam(); } }
 function nextExam() {
+  var q = examQuestions[examIndex];
+  if (q && !isSubjective(q.type) && (examAnswered[examIndex] || 0) === 0) {
+    var sels = examSelections[examIndex] || [];
+    if (sels.length > 0) {
+      examJudge(examIndex);
+      if (examInstantFeedback) playAnswerSound(examAnswered[examIndex] === 1);
+      renderExam();
+      if (checkEarlyFail()) return;
+      if (examInstantFeedback) return; // 即时反馈：先看答案与解析，再点一次“下一题”继续
+    }
+  }
   if (examIndex < examQuestions.length - 1) { examIndex++; renderExam(); }
   else { openSheet(); showToast('已是最后一题，请检查后交卷'); }
 }
-function jumpExam(idx) { examIndex = idx; closeSheet({target:{id:'sheetModal'}}); renderExam(); }
+function jumpExam(idx) { commitExamIfNeeded(); examIndex = idx; closeSheet({target:{id:'sheetModal'}}); renderExam(); }
 
 function submitExam(auto) {
   if (examTimer) { clearInterval(examTimer); examTimer = null; }
@@ -5212,10 +5293,10 @@ function renderResult() {
       ${paperDistHtml}
 	        ${examScore.passed ? `<button class="btn btn-green btn-block" style="margin-top:20px; padding:14px; font-size:1.05rem;" onclick="openCertificate()">🏅 领取荣誉证书</button>` : ''}
 
-      <div style="display:flex;gap:10px;margin-top:24px;">
-        <button class="btn btn-outline" style="flex:1;" onclick="currentMode='examSetup';render()">🔄 返回模拟考试</button>
-        <button class="btn btn-primary" style="flex:1;" onclick="currentMode='examReview';render()">查看解析</button>
-		<button class="btn btn-outline" style="flex:1;" onclick="exportExamToWord()">📄 导出 Word</button>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px;">
+        <button class="btn btn-outline" style="width:100%;min-width:0;padding:10px 4px;font-size:0.85rem;white-space:normal;line-height:1.3;" onclick="currentMode='examSetup';render()">🔄 返回模拟考试</button>
+        <button class="btn btn-primary" style="width:100%;min-width:0;padding:10px 4px;font-size:0.85rem;white-space:normal;line-height:1.3;" onclick="examReviewWrongOnly=false;currentMode='examReview';render()">查看解析</button>
+        <button class="btn btn-outline" style="grid-column:1 / -1;width:100%;min-width:0;padding:10px 4px;font-size:0.88rem;white-space:normal;line-height:1.3;" onclick="exportExamToWord()">📄 导出试卷 PDF</button>
       </div>
       ${examWrongList.length > 0 ? `<button class="btn btn-danger btn-block" style="margin-top:15px;" onclick="startExamWrongPractice()">🔥 错题集训 (${examWrongList.length}题)</button>` : ''}
     </div>
@@ -5327,11 +5408,21 @@ function fwLoop() {
 
 /* ===== 解析：上下滑动查看 ===== */
 function renderExamReview() {
+  var wrongCnt = 0;
+  for (var wi0 = 0; wi0 < examQuestions.length; wi0++) {
+    if (!isSubjective(examQuestions[wi0].type) && (examAnswered[wi0] || 2) !== 1) wrongCnt++;
+  }
+  var revFilterHtml = `<div style="display:flex; gap:8px; padding:0 2px 10px; align-items:center; flex-wrap:wrap;">
+    <button class="btn ${examReviewWrongOnly ? 'btn-outline' : 'btn-primary'} btn-small" style="padding:6px 14px;font-size:0.85rem;" onclick="setExamReviewWrongOnly(false)">全部题目（${examQuestions.length}）</button>
+    <button class="btn ${examReviewWrongOnly ? 'btn-primary' : 'btn-outline'} btn-small" style="padding:6px 14px;font-size:0.85rem;" onclick="setExamReviewWrongOnly(true)">只看错题（${wrongCnt}）</button>
+  </div>`;
+  var shownCnt = 0;
   var html = `<div class="toolbar" style="position:sticky; top:0; z-index:50; padding:10px;">
     <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="currentMode='examSetup';render()">🔄 再考一次</button>
     <div class="title" style="margin:0;border:none;padding:0;">试卷解析</div>
     <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="currentMode='home';render()">返回首页</button>
   </div>
+  ${revFilterHtml}
   <div style="overflow-y:auto; -webkit-overflow-scrolling:touch; padding-bottom:20px;">`;
 
   for (var i = 0; i < examQuestions.length; i++) {
@@ -5340,11 +5431,13 @@ function renderExamReview() {
     var selsOrig = mapSelsToOrig(q, sels);
     var tName = TYPE_NAMES[q.type] || '未知';
     var isSubj = isSubjective(q.type);
+    var ansState = examAnswered[i] || 2;
+    if (examReviewWrongOnly && (isSubj || ansState === 1)) continue;
+    shownCnt++;
 
     var ansDisplay = isSubj ? (typeof q.answer === 'string' ? q.answer : q.answer.join('；')) : q.answer.map(function(x){ return String.fromCharCode(65+x); }).join(', ');
     var userAnsDisplay = isSubj ? '（主观题需自行评分）' : (selsOrig.length === 0 ? '未作答' : selsOrig.map(function(x){ return String.fromCharCode(65+x); }).join(', '));
 
-    var ansState = examAnswered[i] || 2;
     var sc = scoreOf(q);
     var gotSc = 0;
 
@@ -5371,10 +5464,10 @@ function renderExamReview() {
       </div>
       <div class="q-text" style="padding-right:0;">${q.question}</div>`;
 
-    if (q.type === 'judge' && (!q.options || q.options.length === 0)) q.options = ['正确', '错误'];
+    var qOpts = (q.options && q.options.length) ? q.options : ((q.type === 'judge') ? ['正确', '错误'] : (q.options || []));
 
     if (!isSubj) {
-      for (var j = 0; j < q.options.length; j++) {
+      for (var j = 0; j < qOpts.length; j++) {
         var isAns = q.answer.indexOf(j) > -1;
         var isUser = selsOrig.indexOf(j) > -1;
 
@@ -5382,7 +5475,7 @@ function renderExamReview() {
         if (isAns) optClass += ' correct';
         else if (isUser) optClass += ' wrong';
 
-        html += `<div class="${optClass}"><div class="opt-prefix">${String.fromCharCode(65+j)}</div><div>${q.options[j]}</div></div>`;
+        html += `<div class="${optClass}"><div class="opt-prefix">${String.fromCharCode(65+j)}</div><div>${qOpts[j]}</div></div>`;
       }
     } else {
       html += `<div class="subjective-answer"><div class="sa-title">📝 参考答案</div><div class="sa-content">${ansDisplay}</div></div>`;
@@ -5397,9 +5490,14 @@ function renderExamReview() {
 
     html += `${buildAnalysisHtml(q, selsOrig, true, true)}</div>`;
   }
+  if (examReviewWrongOnly && shownCnt === 0) {
+    html += `<div class="card" style="text-align:center;padding:26px;color:#10b981;font-weight:bold;">本次考试没有错题 🎉</div>`;
+  }
   html += `</div>`;
   appContainer.innerHTML = html + `<div class="footer">技术支持：秦十三郎</div>`;
 }
+
+function setExamReviewWrongOnly(only) { examReviewWrongOnly = !!only; renderExamReview(); }
 function prevExamReview() {}
 function nextExamReview() {}
 function jumpExamReview(idx) {}
@@ -5408,7 +5506,7 @@ function jumpExamReview(idx) {}
 loadData();
 checkNewImport();
 checkAuth();
-setTimeout(restorePracticeProgress, 1500);
+// 启动时不再自动弹出“是否继续答题”，改为进入对应模块（顺序/随机/专项/错题/收藏/背诵/每日一练）时再提醒
 
 // ===== 进度恢复公共校验 =====
 function validateResumeQuestions(p) {
@@ -5487,19 +5585,45 @@ function startWeakPractice(targetType) {
   wrongBook.filter(function (w) { return w.bankId === activeBankId; }).forEach(function (w) {
     wWrongMap[qFavKey(w)] = (w.streak || 0);
   });
-  var wWeak = [], wOthers = [];
-  wPool.forEach(function (q) {
-    var k = qFavKey(q);
-    if (wWrongMap.hasOwnProperty(k)) wWeak.push(q); else wOthers.push(q);
-  });
-  wWeak.sort(function (a, b) { return (wWrongMap[qFavKey(a)] || 0) - (wWrongMap[qFavKey(b)] || 0); });
-  wOthers.sort(function () { return 0.5 - Math.random(); });
 
-  practiceQuestions = wWeak.concat(wOthers).slice(0, 20);
+  // ★ 抽题轮换：记住每道题上次被抽中的时间，优先抽没抽过/最久没抽过的题，避免每次抽到同一批
+  var wSeenKey = 'xjt_weak_seen_' + activeBankId + '_' + pickType;
+  var wSeen = {};
+  try { wSeen = JSON.parse(localStorage.getItem(wSeenKey) || '{}') || {}; } catch (e) { wSeen = {}; }
+  var wNow = Date.now();
+  var wList = wPool.map(function (q) {
+    var k = qFavKey(q);
+    var isW = wWrongMap.hasOwnProperty(k);
+    return {
+      q: q, k: k,
+      last: wSeen[k] || 0,
+      weak: isW ? 1 : 0,
+      streak: isW ? (wWrongMap[k] || 0) : 0,
+      rnd: Math.random()
+    };
+  });
+  wList.sort(function (a, b) {
+    if (a.last !== b.last) return a.last - b.last;          // 没抽过(0)或最久没抽的排前面
+    if (a.weak !== b.weak) return b.weak - a.weak;          // 同样没抽过时，错题优先
+    if (a.weak && a.streak !== b.streak) return a.streak - b.streak;
+    return a.rnd - b.rnd;                                    // 其余随机打散
+  });
+  var wPickN = Math.min(20, wList.length);
+  var wPicked = wList.slice(0, wPickN);
+  var wKeep = {};
+  for (var wi1 = 0; wi1 < wPool.length; wi1++) {
+    var wk = qFavKey(wPool[wi1]);
+    if (wSeen[wk]) wKeep[wk] = wSeen[wk];
+  }
+  for (var wi2 = 0; wi2 < wPicked.length; wi2++) wKeep[wPicked[wi2].k] = wNow;
+  try { localStorage.setItem(wSeenKey, JSON.stringify(wKeep)); } catch (e) {}
+
+  practiceQuestions = wPicked.map(function (x) { return x.q; });
   var wStat = null;
   wCands.forEach(function (c) { if (c.tp === pickType) wStat = c; });
   var wTname = TYPE_NAMES[pickType] || pickType;
   practiceSource = 'weak_' + pickType;
+  searchNavActive = false;
   practiceIndex = 0; practiceSelections = []; isWrongPracticeMode = false;
   for (var j = 0; j < practiceQuestions.length; j++) {
     practiceQuestions[j].isAnswered = isSubjective(practiceQuestions[j].type);
@@ -5546,6 +5670,23 @@ function startPractice(type) {
 
 function startDailyPractice(n) {
   if (!guardGate()) return;
+  // 进入“每日一练”模块时再检查是否有上次未完成的进度（不再在启动软件时提醒）
+  var dStr = localStorage.getItem('xjt_practice_progress');
+  if (dStr) {
+    try {
+      var dP = JSON.parse(dStr);
+      if (dP.mode === 'practice' && dP.source === 'daily' && dP.questions && dP.questions.length > 0 && dP.index < dP.questions.length && (!dP.bankId || dP.bankId === activeBankId)) {
+        showAppConfirm('继续练习', '检测到上次未完成的每日一练，是否接着上次的进度继续？', '继续', '重新开始',
+          function() {
+            practiceQuestions = dP.questions; practiceIndex = dP.index || 0; practiceSelections = dP.selections || [];
+            isWrongPracticeMode = false; practiceSource = 'daily'; currentMode = 'practice'; installBackGuard(); render();
+          },
+          function() { localStorage.removeItem('xjt_practice_progress'); startDailyPractice(n); }
+        );
+        return;
+      }
+    } catch(e) {}
+  }
   var qs = activeBankId ? allBanks[activeBankId].questions : [];
   if (!qs.length) return showToast('题库为空', true);
   var wrongStreak = {};
@@ -5607,6 +5748,7 @@ function openDailyPicker() {
 
 function startPracticeNew(type) {
   var qs = activeBankId ? allBanks[activeBankId].questions : [];
+  searchNavActive = false;
   
    if (type === 'wrong') {
        var currentWrong = wrongBook.filter(function(w){ return w.bankId === activeBankId; });
@@ -5627,8 +5769,9 @@ function startPracticeNew(type) {
        
        isWrongPracticeMode = true;
      } else if (type === 'fav') {
-    if (favorites.length === 0) return showToast('收藏夹为空', true);
-    practiceQuestions = qs.filter(function(q){ return isFav(q); }); 
+    var allFavQs = getAllFavQuestions();
+    if (allFavQs.length === 0) return showToast('收藏夹为空', true);
+    practiceQuestions = allFavQs;
     isWrongPracticeMode = false;
   } else {
     if (qs.length === 0) return showToast('题库为空', true);
@@ -5723,9 +5866,6 @@ function buildQuestionPlainText(q) {
   if (ans) lines.push('【正确答案】' + ans);
   if (q.analysis) lines.push('【解析】' + q.analysis);
   lines.push('—— 来自「铁途学练」铁路工务刷题助手');
-  if (typeof authWmTag === 'function' && typeof authDeviceCode !== 'undefined' && authDeviceCode) {
-    lines.push('—— 专属编号 ' + authWmTag() + '，仅限本人学习使用，请勿外传');
-  }
   return lines.join('\n');
 }
 
@@ -5947,13 +6087,6 @@ function drawQuestionCard(q, logoImg) {
   ctx.fillStyle = '#9ca3af';
   setF('normal', 16);
   ctx.fillText('每天 10 题，进步看得见', W - PAD, fy + 46);
-  try {
-    if (typeof authWmTag === 'function' && typeof authDeviceCode !== 'undefined' && authDeviceCode) {
-      setF('normal', 13);
-      ctx.fillStyle = 'rgba(156,163,175,0.9)';
-      ctx.fillText('专属编号 ' + authWmTag(), W - PAD, fy + 72);
-    }
-  } catch (e) {}
   ctx.textAlign = 'left';
 
   return cv.toDataURL('image/png');
@@ -6025,7 +6158,7 @@ function renderReciteScroll() {
     <div id="reciteScrollContainer" style="overflow-y:auto; -webkit-overflow-scrolling:touch; height:calc(100vh - 140px); padding-bottom:20px;">`;
 
   for (var i = 0; i < practiceQuestions.length; i++) {
-    var q = practiceQuestions[i];
+    var qOrig = practiceQuestions[i]; var q = Object.assign({}, qOrig);
     if (q.type === 'judge' && (!q.options || q.options.length === 0)) q.options = ['正确', '错误'];
     var typeName = TYPE_NAMES[q.type] || '未知题型';
     var optsHtml = '';
@@ -6041,8 +6174,8 @@ function renderReciteScroll() {
     
     // ★ 获取高亮、笔记、纠错
     var qTextHtml = renderQTextWithMarks(q, false);
-    var corr = getCorrections()[getQKeyForNote(q)];
-    var notes = getNotes()[getQKeyForNote(q)] || {};
+    var corr = getCorrections()[getQKeyForNote(qOrig)];
+    var notes = getNotes()[getQKeyForNote(qOrig)] || {};
     
     var corrBanner = '';
     if (corr) {
@@ -6060,9 +6193,9 @@ function renderReciteScroll() {
           <div style="display:flex; gap:5px; align-items:center;">
             <button class="btn btn-outline btn-small" style="padding:4px 7px; font-size:0.72rem; border-color:#cbd5e1;" onclick="openNoteDrawer(${i})">📝 笔记</button>
             <button class="btn btn-outline btn-small" style="padding:4px 7px; font-size:0.72rem; border-color:#cbd5e1;" onclick="toggleCompareBook(practiceQuestions[${i}])">
-              ${compareBook.some(function(cq){ return getQKeyForNote(cq) === getQKeyForNote(q); }) ? '⚖️ 已对比' : '⚖️ 对比'}
+              ${compareBook.some(function(cq){ return getQKeyForNote(cq) === getQKeyForNote(qOrig); }) ? '⚖️ 已对比' : '⚖️ 对比'}
             </button>
-            <button class="fav-star ${isFav(q)?'on':''}" style="float:none; margin:0;" onclick="toggleFavorite('${qFavKey(q)}','${q.id||''}')">${isFav(q)?'⭐ 已收藏':'☆ 收藏'}</button>
+            <button class="fav-star ${isFav(qOrig)?'on':''}" style="float:none; margin:0;" onclick="toggleFavorite('${qFavKey(qOrig)}','${q.id||''}')">${isFav(qOrig)?'⭐ 已收藏':'☆ 收藏'}</button>
           </div>
         </div>
       ${corrBanner}
@@ -6269,7 +6402,7 @@ function renderReviewPage() {
       window.reviewPageIndex = 0;
     }
 
-    var q = currentWrong[window.reviewPageIndex];
+    var qOrig = currentWrong[window.reviewPageIndex]; var q = Object.assign({}, qOrig);
     var targetStreak = parseInt(localStorage.getItem('xjt_streak_target')) || 5;
     var tName = TYPE_NAMES[q.type] || '未知';
     var isSubj = isSubjective(q.type);
@@ -6292,11 +6425,11 @@ function renderReviewPage() {
           <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;" onclick="currentMode='home';render()">返回</button>
           <div class="q-progress" style="font-size:0.9rem; white-space:nowrap;">错题本 (${currentWrong.length})</div>
         </div>
-        <div class="toolbar-actions" style="gap:5px;">
-          <button class="btn btn-danger-ghost btn-small" style="padding:6px 8px;font-size:0.75rem;" onclick="clearAllWrong()">剔除</button>
-          <button class="btn btn-outline btn-small" style="padding:6px 8px;font-size:0.75rem;" onclick="exportWrongToPrint()">导出</button>
-          <button class="btn btn-outline btn-small" style="padding:6px 8px;font-size:0.75rem;" onclick="toggleReviewBrowse()">滑动</button>
-          <button class="btn btn-outline btn-small" style="padding:6px 8px;font-size:0.75rem;" onclick="openReviewSheet()">答题卡</button>
+        <div class="toolbar-actions" style="flex-wrap:nowrap; gap:3px;">
+          <button class="btn btn-danger-ghost btn-small" style="padding:6px 5px;font-size:0.72rem;" onclick="clearAllWrong()">剔除</button>
+          <button class="btn btn-outline btn-small" style="padding:6px 5px;font-size:0.72rem;" onclick="exportWrongToPrint()">导出</button>
+          <button class="btn btn-outline btn-small" style="padding:6px 5px;font-size:0.72rem;" onclick="toggleReviewBrowse()">滑动</button>
+          <button class="btn btn-outline btn-small" style="padding:6px 5px;font-size:0.72rem;" onclick="openReviewSheet()">答题卡</button>
         </div>
       </div>
       ${buildReviewFilterBar(window.reviewAllWrong || currentWrong)}
@@ -6473,7 +6606,7 @@ function buildPdfFromPages(element, wmDataUrl, onProgress) {
 // 统一收尾：水印已加在 pdf 上，按环境落盘并提示导出状态
 function finalizePdfExport(pdf, fileName, element, successMsg) {
   var removed = false;
-  function cleanup() { if (element && element.parentNode) document.body.removeChild(element); hidePdfOverlay(); removed = true; }
+  function cleanup() { window.__pdfBusy = false; if (element && element.parentNode) document.body.removeChild(element); hidePdfOverlay(); removed = true; }
   // 兜底：万一写文件回调始终不回来（老机型 plus.io 偶发无响应），12 秒后也把临时容器清掉
   var watchdog = setTimeout(function () { if (!removed) cleanup(); }, 12000);
   var blob;
@@ -6507,34 +6640,14 @@ function finalizePdfExport(pdf, fileName, element, successMsg) {
   });
 }
 
-/* 导出文件水印：机构名 + 专属编号（设备码后 6 位）+ 导出日期，用于追溯外泄源头 */
-function authWmTag() {
-  try {
-    var dc = String(authDeviceCode || '').replace(/[^A-Z0-9]/g, '');
-    var d = new Date();
-    return (dc ? dc.slice(-6) : 'TTXL') + ' ' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  } catch (e) { return 'TTXL'; }
-}
-function buildWmDataUrl() {
-  var c = document.createElement('canvas'); c.width = 900; c.height = 1273;
-  var x = c.getContext('2d');
-  x.translate(c.width / 2, c.height / 2);
-  x.rotate(-45 * Math.PI / 180);
-  x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = "bold 150px SimSun, 'KaiTi', 'STKaiti'";
-  x.fillStyle = 'rgba(183, 28, 28, 0.06)';
-  x.fillText('铁途学练', 0, -40);
-  x.font = "bold 52px SimSun, 'KaiTi'";
-  x.fillStyle = 'rgba(13, 71, 161, 0.09)';
-  x.fillText('专属编号 ' + authWmTag(), 0, 110);
-  return c.toDataURL('image/png');
-}
-
 function exportWrongToPrint() {
   var currentWrong = wrongBook.filter(function(w){ return w.bankId === activeBankId; });
   if (currentWrong.length === 0) return showToast('当前没有错题可导出', true);
 
   var bankName = (activeBankId && allBanks[activeBankId]) ? allBanks[activeBankId].name : "综合";
+  if (window.__pdfBusy) return showToast('正在生成，请稍候…', true);
+  window.__pdfBusy = true;
+  setTimeout(function(){ window.__pdfBusy = false; }, 60000);
   showToast('正在生成 PDF，请稍候...');
 
   var groups = { single: [], multiple: [], judge: [], fill: [], short: [], essay: [] };
@@ -6625,7 +6738,16 @@ function exportWrongToPrint() {
 
   var element = pagesWrap;
 
-  var wmDataUrl = buildWmDataUrl();
+  var wmCanvas = document.createElement('canvas');
+  wmCanvas.width = 900; wmCanvas.height = 1273;
+  var ctx = wmCanvas.getContext('2d');
+  ctx.translate(wmCanvas.width / 2, wmCanvas.height / 2);
+  ctx.rotate(-45 * Math.PI / 180);
+  ctx.font = "bold 150px SimSun, 'KaiTi', 'STKaiti'";
+  ctx.fillStyle = "rgba(183, 28, 28, 0.06)";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("铁途学练", 0, 0);
+  var wmDataUrl = wmCanvas.toDataURL('image/png');
 
   var fileName = sanitizeFileName(bankName + ' - 错题打印版.pdf');
   var opt = {
@@ -6672,6 +6794,9 @@ function exportExamToWord(isPreview) {
   
   if (qs.length === 0) return showToast('当前没有题目可导出', true);
 
+  if (window.__pdfBusy) return showToast('正在生成，请稍候…', true);
+  window.__pdfBusy = true;
+  setTimeout(function(){ window.__pdfBusy = false; }, 60000);
   showToast('正在生成 PDF，请稍候...');
 
   var groups = { single: [], multiple: [], judge: [], fill: [], short: [], essay: [] };
@@ -6767,7 +6892,16 @@ function exportExamToWord(isPreview) {
 
   var element = pagesWrap;
 
-  var wmDataUrl = buildWmDataUrl();
+  var wmCanvas = document.createElement('canvas');
+  wmCanvas.width = 1200; wmCanvas.height = 1600;
+  var ctx = wmCanvas.getContext('2d');
+  ctx.translate(wmCanvas.width / 2, wmCanvas.height / 2);
+  ctx.rotate(-45 * Math.PI / 180);
+  ctx.font = "bold 150px SimSun, 'KaiTi', 'STKaiti'";
+  ctx.fillStyle = "rgba(183, 28, 28, 0.06)";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("铁途学练", 0, 0);
+  var wmDataUrl = wmCanvas.toDataURL('image/png');
 
   var fileName = sanitizeFileName(bankName + (isPreview ? ' - 导出试题.pdf' : ' - 模拟试卷.pdf'));
   var opt = {
